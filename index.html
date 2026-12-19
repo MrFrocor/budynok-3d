@@ -1455,84 +1455,108 @@ document.getElementById('bFront').onclick=()=>setView({tg:[7.8,0.9,2.55],th:0,ph
 const _ws=walkSet;walkSet=function(on){if(on&&!WK.on){WK.roofSv=ROOF.visible;ROOF.visible=true;}else if(!on&&WK.on){ROOF.visible=WK.roofSv;}_ws(on);bRoof.classList.toggle('on',ROOF.visible);};
 document.getElementById('bWalk').onclick=()=>walkSet(true);
 
-/* ================== ВАРІАНТИ: 1 — базовий, 2 — великий камін у вітальні ================== */
-const VR={v:1,on:[],off:[],mv:[]};
+/* ================== ВАРІАНТИ: 1 — базовий, 2 — камін біля санвузла, 3 — камін-студія на західній стіні вітальні ================== */
+const VR={v:1,P:{},flames:[],fls:{}};let VC=null;
 function bbOf(o){o.updateMatrixWorld(true);return new THREE.Box3().setFromObject(o);}
 function inBox(bb,x1,x2,y1,y2,z1,z2){return bb.min.x>=x1&&bb.max.x<=x2&&bb.min.y>=y1&&bb.max.y<=y2&&bb.min.z>=z1&&bb.max.z<=z2;}
 function findM(root,f){const r=[];root.traverse(o=>{if(o.isMesh&&f(o,bbOf(o)))r.push(o);});return r;}
 const MEPR={add(o){return o;}};
 function mepAll(f){const r=[];Object.keys(SG).forEach(l=>Object.values(SG[l]).forEach(g=>g.traverse(o=>{if(o.isMesh&&f(o,bbOf(o),l))r.push(o);})));return r;}
-function vMove(list,dx,dy,dz){list.forEach(o=>VR.mv.push({o,d:V(dx,dy,dz)}));}
-function vOn(o){o.visible=false;VR.on.push(o);return o;}
+function vMove(list,dx,dy,dz){list.forEach(o=>VC.mv.push({o,d:typeof dx==='function'?dx(o):V(dx,dy,dz)}));}
+function vOn(o){o.visible=false;VC.on.push(o);return o;}
+function vOff(list){VC.off.push(...list);}
 /* труба/кабель між двома точками у тій самій групі, що й зразок */
 function tube(par,m,r,a,b,n){const A=V(...a),Bv=V(...b),L=A.distanceTo(Bv);const me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,8),m);
  me.position.copy(A).add(Bv).multiplyScalar(0.5);me.quaternion.setFromUnitVectors(V(0,1,0),Bv.clone().sub(A).normalize());me.userData.nm=n;par.add(me);return vOn(me);}
-{/* --- сам камін (будівельний елемент: шар стін, обрізається розрізом, бере участь у зіткненнях прогулянки) --- */
- const MST=mat('#cfc8bc',0.9,0,true),MSTD=mat('#a9a195',0.9,0,true),MGRN=mat('#2b2d30',0.35,0,true),MFB=mat('#1a1a1a',0.9,0,true),MOAKB=mat('#7a5a3a',0.7,0,true);
- const MFIRE=new THREE.MeshBasicMaterial({color:new THREE.Color(0xff6a10).convertSRGBToLinear()}),MGLF=new THREE.MeshStandardMaterial({color:0x222222,roughness:0.05,metalness:0.2,transparent:true,opacity:0.35});
- const x1=11.38,x2=11.98,z1=2.40,z2=3.50; /* стіна між аркою (z 2,35) і дверима санвузла (z 3,56) */const W=[];
- const nmK='Камін: портал 1100 × 2300 між аркою і дверима санвузла, облицювання штучним каменем';
- W.push(B(x1,x2,0,0.42,z1,z2,MST,WL));               /* цоколь під топкою */
- W.push(B(x1,x2,1.12,2.3,z1,z2,MST,WL));             /* верх порталу до стелі */
- W.push(B(x1,x2,0.42,1.12,z1,2.5,MST,WL));W.push(B(x1,x2,0.42,1.12,3.3,z2,MST,WL));
- W.forEach(m=>m.userData.nm=nmK);
- {const nf='Топка камінна 14 кВт, двері зі склом, підведення зовнішнього повітря';
- [[x1+0.45,x2,0.42,1.12,2.5,3.3],[x1,x1+0.45,0.42,0.47,2.5,3.3],[x1,x1+0.45,1.07,1.12,2.5,3.3],[x1,x1+0.45,0.47,1.07,2.5,2.55],[x1,x1+0.45,0.47,1.07,3.25,3.3]].forEach(q=>{const m=B(q[0],q[1],q[2],q[3],q[4],q[5],MFB,WL);m.userData.nm=nf;W.push(m);});
- const ins=mat('#3a2a20',0.95,0,true);[[x1+0.43,x1+0.45,0.47,1.07,2.55,3.25]].forEach(q=>{const m=B(q[0],q[1],q[2],q[3],q[4],q[5],ins,WL);m.userData.nm='Шамотна футеровка топки';W.push(m);});}
- const gl=B(x1-0.012,x1-0.004,0.47,1.07,2.55,3.25,new THREE.MeshStandardMaterial({color:0x111111,roughness:0.05,transparent:true,opacity:0.12,depthWrite:false}),WL);gl.userData.nm='Скло дверцят топки (жаростійке)';gl.castShadow=false;W.push(gl);
- [[2.5,2.55],[3.25,3.3]].forEach(q=>W.push(B(x1-0.02,x1,0.42,1.12,q[0],q[1],MGRN,WL)));W.push(B(x1-0.02,x1,0.42,0.47,2.5,3.3,MGRN,WL));W.push(B(x1-0.02,x1,1.07,1.12,2.5,3.3,MGRN,WL));
- const fire=B(x1+0.40,x1+0.42,0.5,0.6,2.65,3.15,MFIRE,WL);const MFL2=new THREE.MeshBasicMaterial({color:new THREE.Color(0xffb020).convertSRGBToLinear()});VR.flames=[];[[2.75,0.2,0.13,MFIRE],[2.9,0.3,0.16,MFIRE],[3.05,0.22,0.12,MFIRE],[2.83,0.16,0.07,MFL2],[2.97,0.22,0.09,MFL2]].forEach(q=>{const c=new THREE.Mesh(new THREE.ConeGeometry(q[2],q[1],10),q[3]);c.position.set(x1+0.24,0.6+q[1]/2,q[0]);c.userData.nm='Вогонь';WL.add(c);W.push(c);VR.flames.push(c);});const glow=B(x1+0.05,x1+0.42,0.47,0.49,2.56,3.24,new THREE.MeshBasicMaterial({color:new THREE.Color(0xc8320a).convertSRGBToLinear()}),WL);glow.userData.nm='Жар';glow.castShadow=false;W.push(glow);fire.userData.nm='Вогонь';fire.castShadow=false;W.push(fire);
- [[2.72,3.08,0.52],[2.78,3.05,0.6]].forEach(q=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,q[1]-q[0],8),MOAKB);l.rotation.x=Math.PI/2;l.position.set(x1+0.22,q[2],(q[0]+q[1])/2);l.userData.nm='Дрова';WL.add(l);W.push(l);});
- const mt=B(x1-0.08,x2,1.22,1.3,z1,z2,MOAKB,WL);mt.userData.nm='Полиця каміна: дубовий брус';W.push(mt);
- const hr=B(11.12,x1,0,0.03,z1,z2,MGRN,WL);hr.userData.nm='Передтопковий лист: граніт 260 мм (вимога ≥ 0,26 м від топки до горючої підлоги)';W.push(hr);
- for(let y=0.1;y<2.25;y+=0.15){if(y>0.4&&y<1.32){W.push(B(x1-0.004,x1,y,y+0.004,z1,2.48,MSTD,WL));W.push(B(x1-0.004,x1,y,y+0.004,3.32,z2,MSTD,WL));}else W.push(B(x1-0.004,x1,y,y+0.004,z1,z2,MSTD,WL));}
- W.forEach(m=>{m.userData.nm=m.userData.nm||nmK;vOn(m);});
- /* димохід над стелею: цегла 510×510, керамічний канал Ø200, вихід на 0,6 м вище гребеня */
- const MBR=mat('#8b4a36',0.9),zc=2.9,xc=11.68,ytop=yRoof(RF.zr)+0.62;
+
+const MST=mat('#cfc8bc',0.9,0,true),MSTD=mat('#a9a195',0.9,0,true),MGRN=mat('#2b2d30',0.35,0,true),MFB=mat('#1a1a1a',0.9,0,true),MOAKB=mat('#7a5a3a',0.7,0,true),MINS=mat('#3a2a20',0.95,0,true);
+const MFIRE=new THREE.MeshBasicMaterial({color:new THREE.Color(0xff6a10).convertSRGBToLinear()}),MFL2=new THREE.MeshBasicMaterial({color:new THREE.Color(0xffb020).convertSRGBToLinear()}),MGLOW=new THREE.MeshBasicMaterial({color:new THREE.Color(0xc8320a).convertSRGBToLinear()});
+const MGLS=new THREE.MeshStandardMaterial({color:0x111111,roughness:0.05,transparent:true,opacity:0.12,depthWrite:false});
+/* камін біля стіни: xw — площина стіни, dir — у який бік кімната (+1/-1), z1…z2 — портал, f1…f2 — топка, zc — вісь димоходу */
+function fireplace(F){const W=[],dir=F.dir,X=(a,b)=>{const p=F.xw+dir*a,q=F.xw+dir*b;return [Math.min(p,q),Math.max(p,q)];};
+ const P=(a,b,y1,y2,z1,z2,m,n)=>{const x=X(a,b);const me=B(x[0],x[1],y1,y2,z1,z2,m,WL);me.userData.nm=n||F.nm;W.push(me);return me;};
+ const {z1,z2,f1,f2}=F,fc=(f1+f2)/2,nf='Топка камінна 14 кВт, двері зі склом, підведення зовнішнього повітря';
+ P(0,0.6,0,0.42,z1,z2,MST);P(0,0.6,1.12,2.3,z1,z2,MST);P(0,0.6,0.42,1.12,z1,f1,MST);P(0,0.6,0.42,1.12,f2,z2,MST);
+ P(0,0.15,0.42,1.12,f1,f2,MFB,nf);P(0.15,0.6,0.42,0.47,f1,f2,MFB,nf);P(0.15,0.6,1.07,1.12,f1,f2,MFB,nf);P(0.15,0.6,0.47,1.07,f1,f1+0.05,MFB,nf);P(0.15,0.6,0.47,1.07,f2-0.05,f2,MFB,nf);
+ P(0.15,0.17,0.47,1.07,f1+0.05,f2-0.05,MINS,'Шамотна футеровка топки');
+ P(0.604,0.612,0.47,1.07,f1+0.05,f2-0.05,MGLS,'Скло дверцят топки (жаростійке)').castShadow=false;
+ P(0.6,0.62,0.42,1.12,f1,f1+0.05,MGRN,nf);P(0.6,0.62,0.42,1.12,f2-0.05,f2,MGRN,nf);P(0.6,0.62,0.42,0.47,f1,f2,MGRN,nf);P(0.6,0.62,1.07,1.12,f1,f2,MGRN,nf);
+ P(0.18,0.2,0.5,0.6,f1+0.15,f2-0.15,MFIRE,'Вогонь').castShadow=false;P(0.18,0.55,0.47,0.49,f1+0.06,f2-0.06,MGLOW,'Жар').castShadow=false;
+ const dx=F.xw+dir*0.36;
+ [[-0.15,0.2,0.13,MFIRE],[0,0.3,0.16,MFIRE],[0.15,0.22,0.12,MFIRE],[-0.07,0.16,0.07,MFL2],[0.07,0.22,0.09,MFL2]].forEach(q=>{const c=new THREE.Mesh(new THREE.ConeGeometry(q[2],q[1],10),q[3]);c.position.set(dx,0.6+q[1]/2,fc+q[0]);c.userData.nm='Вогонь';WL.add(c);W.push(c);VR.flames.push(c);});
+ [[-0.18,0.18,0.52],[-0.13,0.13,0.6]].forEach(q=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,q[1]-q[0],8),MOAKB);l.rotation.x=Math.PI/2;l.position.set(F.xw+dir*0.38,q[2],fc);l.userData.nm='Дрова';WL.add(l);W.push(l);});
+ P(0,0.68,1.22,1.3,z1,z2,MOAKB,'Полиця каміна: дубовий брус');
+ P(0.6,0.86,0,0.03,z1,z2,MGRN,'Передтопковий лист: граніт 260 мм (≥ 0,26 м від топки до горючої підлоги)');
+ for(let y=0.1;y<2.25;y+=0.15){if(y>0.4&&y<1.32){P(0.6,0.604,y,y+0.004,z1,f1-0.02,MSTD);P(0.6,0.604,y,y+0.004,f2+0.02,z2,MSTD);}else P(0.6,0.604,y,y+0.004,z1,z2,MSTD);}
+ W.forEach(vOn);
+ const MBR=mat('#8b4a36',0.9),zc=F.zc,xc=F.xw+dir*0.30,ytop=yRoof(RF.zr)+0.62;
  const ch=B(xc-0.255,xc+0.255,2.3,ytop,zc-0.255,zc+0.255,MBR,ROOF);ch.userData.nm='Димохід: цегла 510×510, керамічний канал Ø200 з утепленням, висота над гребенем 0,6 м';vOn(ch);
- const cap=B(xc-0.32,xc+0.32,ytop,ytop+0.06,zc-0.32,zc+0.32,mat('#5a5f66',0.5,0.4),ROOF);cap.userData.nm='Ковпак димоходу з іскрогасником';vOn(cap);
- const cp=B(xc-0.1,xc+0.1,ytop+0.06,ytop+0.22,zc-0.1,zc+0.1,mat('#5a5f66',0.5,0.4),ROOF);cp.userData.nm='Ковпак димоходу з іскрогасником';vOn(cp);
+ const MCP=mat('#5a5f66',0.5,0.4);
+ const cap=B(xc-0.32,xc+0.32,ytop,ytop+0.06,zc-0.32,zc+0.32,MCP,ROOF);cap.userData.nm='Ковпак димоходу з іскрогасником';vOn(cap);
+ const cp=B(xc-0.1,xc+0.1,ytop+0.06,ytop+0.22,zc-0.1,zc+0.1,MCP,ROOF);cp.userData.nm='Ковпак димоходу з іскрогасником';vOn(cp);
  const ap=B(xc-0.30,xc+0.30,yRoof(zc)-0.02,yRoof(zc)+0.10,zc-0.30,zc+0.30,mat('#3a3f46',0.5,0.3),ROOF);ap.userData.nm='Примикання покрівлі до димоходу (фартух)';vOn(ap);
- /* зовнішнє повітря для топки: Ø125 під підлогою до південного фасаду */
- const PXa=PX.duct||mat('#b8c0c8',0.5,0.4);const fl=SG.fl?Object.values(SG.fl)[0]:FU;
- tube(fl,PXa,0.0625,[11.68,0.30,3.30],[11.68,-0.10,3.30],'Підведення зовнішнього повітря до топки Ø125');
- tube(fl,PXa,0.0625,[11.68,-0.10,3.30],[11.68,-0.10,5.25],'Підведення зовнішнього повітря до топки Ø125');
- /* світло вогню */
- VR.fl=new THREE.PointLight(0xff8a3a,0,6,2);VR.fl.position.set(x1-0.3,0.8,2.9);S.add(VR.fl);
- /* --- що прибирається / пересувається у варіанті 2 --- */
- VR.off.push(...findM(FU,(o,b)=>inBox(b,11.52,11.98,0.19,1.49,2.44,3.46)));                 /* тумба під ТВ і ТВ (ТВ ставимо над камін) */
- const tv=findM(FU,(o,b)=>inBox(b,11.92,11.98,0.94,1.49,2.47,3.43));VR.off=VR.off.filter(o=>!tv.includes(o));vMove(tv,-0.60,0.52,0);
+ const PXa=PX.duct||mat('#b8c0c8',0.5,0.4),fl=SG.fl?Object.values(SG.fl)[0]:FU,dn='Підведення зовнішнього повітря до топки Ø125';
+ tube(fl,PXa,0.0625,[xc,0.30,f2-0.1],[xc,-0.10,f2-0.1],dn);tube(fl,PXa,0.0625,[xc,-0.10,f2-0.1],[xc,-0.10,5.25],dn);
+ const L=new THREE.PointLight(0xff8a3a,0,6,2);L.position.set(F.xw+dir*0.9,0.8,fc);S.add(L);return L;}
+const isN=(o,s)=>(o.userData.nm||'').indexOf(s)===0;
+
+/* ===== ВАРІАНТ 2: камін на східній стіні вітальні, між аркою і дверима санвузла ===== */
+VC=VR.P[2]={on:[],off:[],mv:[]};
+VR.fls[2]=fireplace({xw:11.98,dir:-1,z1:2.40,z2:3.50,f1:2.55,f2:3.35,zc:2.9,nm:'Камін: портал 1100 × 2300 між аркою і дверима санвузла, облицювання штучним каменем'});
+{/* --- що прибирається / пересувається у варіанті 2 --- */
+ const tvc=findM(FU,(o,b)=>inBox(b,11.52,11.98,0.19,1.49,2.44,3.46));                 /* тумба під ТВ і ТВ (ТВ ставимо над камін) */
+ const tv=findM(FU,(o,b)=>inBox(b,11.92,11.98,0.94,1.49,2.47,3.43));vOff(tvc.filter(o=>!tv.includes(o)));vMove(tv,-0.60,0.52,0);
  vMove(findM(FU,(o,b)=>inBox(b,10.44,11.06,0.0,0.6,2.84,3.76)&&b.max.y>0.05),-0.14,0,0); /* журнальний стіл трохи від каміна */
- const isN=(o,s)=>(o.userData.nm||'').indexOf(s)===0;
  /* вимикач вітальні: z 3,38 → 3,75 */
  vMove(mepAll((o,b,l)=>(l==='lt'||l==='sm')&&b.min.x>=11.9&&inBox(b,11.9,12.0,0.9,2.23,3.3,3.45)&&(isN(o,'Вимикач')||isN(o,'Розумний вимикач')||isN(o,'Кабель ВВГнг-LS 3×1,5 (освітлення)'))),0,0,1.17);
  {const lc=mepAll((o,b,l)=>l==='lt'&&inBox(b,11.95,11.98,2.21,2.23,3.37,3.39))[0];if(lc)tube(lc.parent,lc.material,0.005,[11.965,2.22,3.38],[11.965,2.22,4.55],lc.userData.nm);}
  /* розетки: z 2,70 → 2,05 ; z 3,20 → 3,75 (разом зі спусками й відгалуженнями від стельової лінії x 10,30) */
- VR.off.push(...mepAll((o,b,l)=>l==='sk'&&b.max.x>=11.9&&b.min.x>=10.29&&b.min.z>=2.68&&b.max.z<=2.72)); /* розетка за каміном прибрана, ТВ живиться від розетки над полицею */
+ vOff(mepAll((o,b,l)=>l==='sk'&&b.max.x>=11.9&&b.min.x>=10.29&&b.min.z>=2.68&&b.max.z<=2.72)); /* розетка за каміном прибрана, ТВ живиться від розетки над полицею */
  {const s=mepAll((o,b,l)=>l==='sk'&&b.max.x>=11.9&&b.min.x>=10.29&&b.min.z>=3.18&&b.max.z<=3.22);vMove(s,0,0,1.35);
   const k=s.find(o=>isN(o,'Кабель'));if(k)tube(k.parent,k.material,0.006,[10.30,2.18,3.96],[10.30,2.18,4.55],k.userData.nm);
   const so=s.find(o=>isN(o,'Розетка'));if(so){const tvS=so.clone();tvS.position.set(11.375,1.40,3.42);tvS.rotation.copy(so.rotation);so.parent.add(tvS);tvS.userData.nm='Розетка ТВ над полицею (кабель у порталі в металорукаві, збоку від димового каналу)';vOn(tvS);}}
  /* стельова лінія розеток по x 11,50 проходила б крізь димохід — обхід по x 11,15 */
  const c5=mepAll((o,b,l)=>l==='sk'&&inBox(b,11.48,11.52,2.16,2.20,0.38,3.97)&&b.max.z-b.min.z>3)[0];
- if(c5){VR.off.push(c5);const m=c5.material,p=c5.parent,y=2.18;[[[11.5,y,0.39],[11.5,y,2.05]],[[11.5,y,2.05],[11.15,y,2.05]],[[11.15,y,2.05],[11.15,y,3.75]],[[11.15,y,3.75],[11.5,y,3.75]],[[11.5,y,3.75],[11.5,y,3.96]]].forEach(s=>tube(p,m,0.006,s[0],s[1],c5.userData.nm));}
+ if(c5){vOff([c5]);const m=c5.material,p=c5.parent,y=2.18;[[[11.5,y,0.39],[11.5,y,2.05]],[[11.5,y,2.05],[11.15,y,2.05]],[[11.15,y,2.05],[11.15,y,3.75]],[[11.15,y,3.75],[11.5,y,3.75]],[[11.5,y,3.75],[11.5,y,3.96]]].forEach(s=>tube(p,m,0.006,s[0],s[1],c5.userData.nm));}
  /* роутер і хаб: з тумби на настінну полицю біля каміна */
  vMove(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.6,11.86,0.5,0.7,2.97,3.41)),0,0.10,-2.55);
  const sh=B(11.62,11.98,0.58,0.62,0.40,1.00,mat('#c99f70',0.6),FU);sh.userData.nm='Полиця під роутер і хаб';vOn(sh);
  /* LED-стрічка — за ТВ над каміном; її кабель іде в порталі разом із ТВ */
  vMove(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.96,11.98,0.92,1.52,2.54,3.36)),-0.595,0.52,0);
- VR.off.push(...mepAll((o,b,l)=>l==='sm'&&inBox(b,11.89,11.91,1.54,2.23,3.29,3.97)));
+ vOff(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.89,11.91,1.54,2.23,3.29,3.97)));
 }
-function setVariant(v,fly){if(v===VR.v)return;const was=VR.v;VR.v=v;const two=v===2;
- VR.on.forEach(o=>o.visible=two);VR.off.forEach(o=>o.visible=!two);
- VR.mv.forEach(m=>{if(two)m.o.position.add(m.d);else m.o.position.sub(m.d);m.o.updateMatrixWorld(true);});
- VR.fl.intensity=two?1.6:0;bV1.classList.toggle('on',!two);bV2.classList.toggle('on',two);
- try{history.replaceState(null,'',two?'#v2':location.pathname+location.search);}catch(e){}
- shadowDirty=true;if(fly&&two&&!WK.on)setView({tg:[11.0,0.9,2.9],th:-1.25,ph:0.95,rd:6.5});req();}
-const bV1=document.createElement('button'),bV2=document.createElement('button');bV1.textContent='Варіант 1';bV2.textContent='Варіант 2: камін';bV1.className='on';
-document.getElementById('bot').prepend(bV1,bV2);bV1.onclick=()=>setVariant(1,true);bV2.onclick=()=>setVariant(2,true);
-if(location.hash==='#v2')setVariant(2,false);
-addEventListener('hashchange',()=>setVariant(location.hash==='#v2'?2:1,true));
-setInterval(()=>{if(VR.v===2&&(WK.on||SCN!=='day')){VR.fl.intensity=1.3+Math.random()*0.6;VR.flames.forEach(c=>{c.scale.y=0.8+Math.random()*0.45;});req();}},140);
+/* ===== ВАРІАНТ 3: камін-студія — камін на західній стіні вітальні (стик дитячої та холу), диван обличчям до вогню ===== */
+VC=VR.P[3]={on:[],off:[],mv:[]};
+VR.fls[3]=fireplace({xw:8.28,dir:1,z1:2.00,z2:3.40,f1:2.30,f2:3.10,zc:2.95,nm:'Камін: портал 1400 × 2300 на стіні з дитячою й холом, облицювання штучним каменем'});
+{/* розетка на цій стіні (z 3,0) потрапляє в портал — прибрана разом зі стельовою гілкою */
+ vOff(mepAll((o,b,l)=>l==='sk'&&b.min.x>=8.27&&b.min.z>=2.98&&b.max.z<=3.02&&b.max.x<=10.31));
+ /* термостат: z 2,0 → 1,6, збоку від порталу */
+ vMove(mepAll((o,b,l)=>l==='sm'&&inBox(b,8.27,8.32,1.4,2.27,1.94,2.06)),0,0,-0.4);
+ {const c=mepAll((o,b,l)=>l==='sm'&&inBox(b,8.27,8.32,2.25,2.27,1.99,2.01))[0];if(c)tube(c.parent,c.material,0.003,[8.30,2.26,1.6],[8.30,2.26,2.0],c.userData.nm);}
+ /* диван розвертаємо обличчям до каміна і відсуваємо на схід */
+ vMove(findM(FU,(o,b)=>inBox(b,9.19,10.16,-0.01,0.9,2.29,4.31)&&!(b.max.y<0.02)),o=>V(20.65-2*o.position.x,0,0));
+ vMove(findM(FU,(o,b)=>inBox(b,10.44,11.06,0.0,0.6,2.84,3.76)&&b.max.y>0.05),-0.85,0,0);   /* журнальний стіл між диваном і каміном */
+ vMove(findM(FU,(o,b)=>inBox(b,9.44,11.31,-0.01,0.02,2.54,4.11)),-0.25,0,0);               /* килим */
+ /* ТВ — над камін (дзеркально на західну стіну), підсвітка — за ним; тумба з роутером лишається за диваном */
+ const tvT=o=>V(20.85-2*o.position.x,0.52,-0.25);
+ vMove(findM(FU,(o,b)=>inBox(b,11.92,11.98,0.94,1.49,2.47,3.43)),tvT);
+ vMove(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.96,11.98,0.92,1.52,2.54,3.36)),o=>V(20.85-2*o.position.x,0.52,-0.25));
+ vOff(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.89,11.91,1.54,2.23,3.29,3.97)));
+}
+VC=null;
+function vApply(v,sign){const P=VR.P[v];if(!P)return;const on=sign>0;P.on.forEach(o=>o.visible=on);P.off.forEach(o=>o.visible=!on);
+ P.mv.forEach(m=>{if(on)m.o.position.add(m.d);else m.o.position.sub(m.d);m.o.updateMatrixWorld(true);});if(VR.fls[v])VR.fls[v].intensity=on?1.6:0;}
+const VIEWS={2:{tg:[11.0,0.9,2.9],th:-1.25,ph:0.95,rd:6.5},3:{tg:[9.2,0.9,2.7],th:1.25,ph:0.95,rd:6.5}};
+function setVariant(v,fly){if(v===VR.v)return;vApply(VR.v,-1);VR.v=v;vApply(v,1);
+ VB.forEach((b,i)=>b.classList.toggle('on',i+1===v));
+ try{history.replaceState(null,'',v>1?'#v'+v:location.pathname+location.search);}catch(e){}
+ shadowDirty=true;if(fly&&v>1&&!WK.on)setView(VIEWS[v]);req();}
+const VB=['Варіант 1','Варіант 2: камін','Варіант 3: камін-студія'].map((t,i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='on';b.onclick=()=>setVariant(i+1,true);return b;});
+document.getElementById('bot').prepend(...VB);
+const hv=()=>({'#v2':2,'#v3':3})[location.hash]||1;
+if(hv()>1)setVariant(hv(),false);
+addEventListener('hashchange',()=>setVariant(hv(),true));
+setInterval(()=>{if(VR.v>1&&(WK.on||SCN!=='day')){const L=VR.fls[VR.v];L.intensity=1.3+Math.random()*0.6;VR.flames.forEach(c=>{if(c.visible)c.scale.y=0.8+Math.random()*0.45;});req();}},140);
 
 window.__dbg={VR:VR,setVariant:setVariant,ROOF:ROOF,TER:TER,setRoof:setRoof,setStage:setStage,setScene:setScene,walkSet:walkSet,drill:drill,drillReset:drillReset,setTime:setTime,setFlow:setFlow,heatCalc:heatCalc,toggleRoom:toggleRoom,WK:WK,DOORS:DOORS,identify:identify,blocked:blocked,setDoor:setDoor,SG:SG,FU:FU,WL:WL,LAY:LAY,STAGES:STAGES,BOM:BOM,BL:BL,setView:setView,req:req,DIMS:DIMS,R:R,get cam(){return cam;}};
 })();
