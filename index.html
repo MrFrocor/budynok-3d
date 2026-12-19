@@ -1470,8 +1470,8 @@ function tube(par,m,r,a,b,n){const A=V(...a),Bv=V(...b),L=A.distanceTo(Bv);const
 {/* --- сам камін (будівельний елемент: шар стін, обрізається розрізом, бере участь у зіткненнях прогулянки) --- */
  const MST=mat('#cfc8bc',0.9,0,true),MSTD=mat('#a9a195',0.9,0,true),MGRN=mat('#2b2d30',0.35,0,true),MFB=mat('#1a1a1a',0.9,0,true),MOAKB=mat('#7a5a3a',0.7,0,true);
  const MFIRE=new THREE.MeshBasicMaterial({color:new THREE.Color(0xff6a10).convertSRGBToLinear()}),MGLF=new THREE.MeshStandardMaterial({color:0x222222,roughness:0.05,metalness:0.2,transparent:true,opacity:0.35});
- const x1=11.38,x2=11.98,z1=2.2,z2=3.6;const W=[];
- const nmK='Камін: портал 1400 × 2300, облицювання штучним каменем';
+ const x1=11.38,x2=11.98,z1=2.40,z2=3.50; /* стіна між аркою (z 2,35) і дверима санвузла (z 3,56) */const W=[];
+ const nmK='Камін: портал 1100 × 2300 між аркою і дверима санвузла, облицювання штучним каменем';
  W.push(B(x1,x2,0,0.42,z1,z2,MST,WL));               /* цоколь під топкою */
  W.push(B(x1,x2,1.12,2.3,z1,z2,MST,WL));             /* верх порталу до стелі */
  W.push(B(x1,x2,0.42,1.12,z1,2.5,MST,WL));W.push(B(x1,x2,0.42,1.12,3.3,z2,MST,WL));
@@ -1483,7 +1483,7 @@ function tube(par,m,r,a,b,n){const A=V(...a),Bv=V(...b),L=A.distanceTo(Bv);const
  [[2.5,2.55],[3.25,3.3]].forEach(q=>W.push(B(x1-0.02,x1,0.42,1.12,q[0],q[1],MGRN,WL)));W.push(B(x1-0.02,x1,0.42,0.47,2.5,3.3,MGRN,WL));W.push(B(x1-0.02,x1,1.07,1.12,2.5,3.3,MGRN,WL));
  const fire=B(x1+0.40,x1+0.42,0.5,0.6,2.65,3.15,MFIRE,WL);const MFL2=new THREE.MeshBasicMaterial({color:new THREE.Color(0xffb020).convertSRGBToLinear()});VR.flames=[];[[2.75,0.2,0.13,MFIRE],[2.9,0.3,0.16,MFIRE],[3.05,0.22,0.12,MFIRE],[2.83,0.16,0.07,MFL2],[2.97,0.22,0.09,MFL2]].forEach(q=>{const c=new THREE.Mesh(new THREE.ConeGeometry(q[2],q[1],10),q[3]);c.position.set(x1+0.24,0.6+q[1]/2,q[0]);c.userData.nm='Вогонь';WL.add(c);W.push(c);VR.flames.push(c);});const glow=B(x1+0.05,x1+0.42,0.47,0.49,2.56,3.24,new THREE.MeshBasicMaterial({color:new THREE.Color(0xc8320a).convertSRGBToLinear()}),WL);glow.userData.nm='Жар';glow.castShadow=false;W.push(glow);fire.userData.nm='Вогонь';fire.castShadow=false;W.push(fire);
  [[2.72,3.08,0.52],[2.78,3.05,0.6]].forEach(q=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,q[1]-q[0],8),MOAKB);l.rotation.x=Math.PI/2;l.position.set(x1+0.22,q[2],(q[0]+q[1])/2);l.userData.nm='Дрова';WL.add(l);W.push(l);});
- const mt=B(x1-0.08,x2,1.22,1.3,z1-0.05,z2+0.05,MOAKB,WL);mt.userData.nm='Полиця каміна: дубовий брус';W.push(mt);
+ const mt=B(x1-0.08,x2,1.22,1.3,z1,z2,MOAKB,WL);mt.userData.nm='Полиця каміна: дубовий брус';W.push(mt);
  const hr=B(11.12,x1,0,0.03,z1,z2,MGRN,WL);hr.userData.nm='Передтопковий лист: граніт 260 мм (вимога ≥ 0,26 м від топки до горючої підлоги)';W.push(hr);
  for(let y=0.1;y<2.25;y+=0.15){if(y>0.4&&y<1.32){W.push(B(x1-0.004,x1,y,y+0.004,z1,2.48,MSTD,WL));W.push(B(x1-0.004,x1,y,y+0.004,3.32,z2,MSTD,WL));}else W.push(B(x1-0.004,x1,y,y+0.004,z1,z2,MSTD,WL));}
  W.forEach(m=>{m.userData.nm=m.userData.nm||nmK;vOn(m);});
@@ -1505,17 +1505,19 @@ function tube(par,m,r,a,b,n){const A=V(...a),Bv=V(...b),L=A.distanceTo(Bv);const
  vMove(findM(FU,(o,b)=>inBox(b,10.44,11.06,0.0,0.6,2.84,3.76)&&b.max.y>0.05),-0.14,0,0); /* журнальний стіл трохи від каміна */
  const isN=(o,s)=>(o.userData.nm||'').indexOf(s)===0;
  /* вимикач вітальні: z 3,38 → 3,75 */
- vMove(mepAll((o,b,l)=>(l==='lt'||l==='sm')&&b.min.x>=11.9&&inBox(b,11.9,12.0,0.9,2.23,3.3,3.45)&&(isN(o,'Вимикач')||isN(o,'Розумний вимикач')||isN(o,'Кабель ВВГнг-LS 3×1,5 (освітлення)'))),0,0,0.37);
- {const lc=mepAll((o,b,l)=>l==='lt'&&inBox(b,11.95,11.98,2.21,2.23,3.37,3.39))[0];if(lc)tube(lc.parent,lc.material,0.005,[11.965,2.22,3.38],[11.965,2.22,3.75],lc.userData.nm);}
+ vMove(mepAll((o,b,l)=>(l==='lt'||l==='sm')&&b.min.x>=11.9&&inBox(b,11.9,12.0,0.9,2.23,3.3,3.45)&&(isN(o,'Вимикач')||isN(o,'Розумний вимикач')||isN(o,'Кабель ВВГнг-LS 3×1,5 (освітлення)'))),0,0,1.17);
+ {const lc=mepAll((o,b,l)=>l==='lt'&&inBox(b,11.95,11.98,2.21,2.23,3.37,3.39))[0];if(lc)tube(lc.parent,lc.material,0.005,[11.965,2.22,3.38],[11.965,2.22,4.55],lc.userData.nm);}
  /* розетки: z 2,70 → 2,05 ; z 3,20 → 3,75 (разом зі спусками й відгалуженнями від стельової лінії x 10,30) */
- vMove(mepAll((o,b,l)=>l==='sk'&&b.max.x>=11.9&&b.min.x>=10.29&&b.min.z>=2.68&&b.max.z<=2.72),0,0,-0.65);
- vMove(mepAll((o,b,l)=>l==='sk'&&b.max.x>=11.9&&b.min.x>=10.29&&b.min.z>=3.18&&b.max.z<=3.22),0,0,0.55);
+ VR.off.push(...mepAll((o,b,l)=>l==='sk'&&b.max.x>=11.9&&b.min.x>=10.29&&b.min.z>=2.68&&b.max.z<=2.72)); /* розетка за каміном прибрана, ТВ живиться від розетки над полицею */
+ {const s=mepAll((o,b,l)=>l==='sk'&&b.max.x>=11.9&&b.min.x>=10.29&&b.min.z>=3.18&&b.max.z<=3.22);vMove(s,0,0,1.35);
+  const k=s.find(o=>isN(o,'Кабель'));if(k)tube(k.parent,k.material,0.006,[10.30,2.18,3.96],[10.30,2.18,4.55],k.userData.nm);
+  const so=s.find(o=>isN(o,'Розетка'));if(so){const tvS=so.clone();tvS.position.set(11.375,1.40,3.42);tvS.rotation.copy(so.rotation);so.parent.add(tvS);tvS.userData.nm='Розетка ТВ над полицею (кабель у порталі в металорукаві, збоку від димового каналу)';vOn(tvS);}}
  /* стельова лінія розеток по x 11,50 проходила б крізь димохід — обхід по x 11,15 */
  const c5=mepAll((o,b,l)=>l==='sk'&&inBox(b,11.48,11.52,2.16,2.20,0.38,3.97)&&b.max.z-b.min.z>3)[0];
  if(c5){VR.off.push(c5);const m=c5.material,p=c5.parent,y=2.18;[[[11.5,y,0.39],[11.5,y,2.05]],[[11.5,y,2.05],[11.15,y,2.05]],[[11.15,y,2.05],[11.15,y,3.75]],[[11.15,y,3.75],[11.5,y,3.75]],[[11.5,y,3.75],[11.5,y,3.96]]].forEach(s=>tube(p,m,0.006,s[0],s[1],c5.userData.nm));}
  /* роутер і хаб: з тумби на настінну полицю біля каміна */
- vMove(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.6,11.86,0.5,0.7,2.97,3.41)),0,0.40,0.80);
- const sh=B(11.62,11.98,0.88,0.92,3.70,4.30,mat('#c99f70',0.6),FU);sh.userData.nm='Полиця під роутер і хаб';vOn(sh);
+ vMove(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.6,11.86,0.5,0.7,2.97,3.41)),0,0.10,-2.55);
+ const sh=B(11.62,11.98,0.58,0.62,0.40,1.00,mat('#c99f70',0.6),FU);sh.userData.nm='Полиця під роутер і хаб';vOn(sh);
  /* LED-стрічка — за ТВ над каміном; її кабель іде в порталі разом із ТВ */
  vMove(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.96,11.98,0.92,1.52,2.54,3.36)),-0.595,0.52,0);
  VR.off.push(...mepAll((o,b,l)=>l==='sm'&&inBox(b,11.89,11.91,1.54,2.23,3.29,3.97)));
