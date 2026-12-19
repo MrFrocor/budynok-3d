@@ -539,13 +539,13 @@ roomLabel('Вітальня-їдальня','16,06 м²',10.55,2.1);roomDims(8.2
 roomLabel('Кухня','6,28 м²',13.9,1.7);roomDims(12.23,15.22,0.38,2.48,2.33,13.0,0.68);
 roomLabel('Санвузол','6,34 м²',12.95,3.95);roomDims(12.23,15.22,2.6,4.72,3.42,14.36,0.8);
 wallH(0.5,4.71,'nz');wallH(7.95,4.71,'nz');wallH(8.4,4.71,'nz');wallH(15.1,4.71,'nz');wallH(5.3,0.385,'pz');
-{const g=grp(),y=-0.185,th=0.2;dimLine(g,V(0,y,6.9),V(15.6,y,6.9),V(0,0,-1),th);text(g,'15600',th,V(7.8,y,6.9-th*0.95),'fx');
+{const g=grp(),y=-0.185,th=0.2;dimLine(g,V(0,y,9.6),V(15.6,y,9.6),V(0,0,-1),th);text(g,'15600',th,V(7.8,y,9.6-th*0.95),'fx');
  dimLine(g,V(-0.8,y,0),V(-0.8,y,5.1),V(1,0,0),th);text(g,'5100',th,V(-0.8+th*0.95,y,2.55),'fz');
  DIMS.push({c:V(7.8,0,2.5),thr:999,top:null,faces:[],all:[g]});}
 
 /* ---------- ділянка ---------- */
 const gr=new THREE.Mesh(new THREE.PlaneGeometry(80,60),M.grass);gr.rotation.x=-Math.PI/2;gr.position.set(7.8,-0.215,2.5);gr.receiveShadow=true;EX.add(gr);
-B(5.45,6.91,-0.215,-0.02,5.1,6.0,M.conc,EX);B(5.6,6.76,-0.215,-0.11,6.0,6.3,M.conc,EX);B(5.8,6.56,-0.215,-0.2,6.3,10,M.paver,EX);
+B(5.8,6.56,-0.215,-0.2,8.7,12,M.paver,EX);
 
 /* ---------- ІНЖЕНЕРНІ МЕРЕЖІ ---------- */
 /* =====================================================================
@@ -757,8 +757,8 @@ run('sw',PX.sw,0.025,[[13.80,0.50,2.66],[13.80,-0.285,2.66],[13.73,-0.285,2.66],
 run('sw',PX.sw,0.025,[[12.85,0.40,2.90],[12.85,-0.28,2.90],[13.73,-0.28,2.90],[13.73,ySew(2.9),2.9]]);
 run('sw',PX.sw,0.025,[[14.66,0.04,3.16],[14.66,-0.28,3.16],[13.73,-0.28,3.16],[13.73,ySew(3.16),3.16]]);
 run('sw',PX.sw,0.055,[[13.73,0.0,4.35],[13.73,ySew(4.35),4.35]]);
-run('sw',PX.sw,0.055,[[13.73,ySew(4.55),4.55],[14.45,ySew(4.55),4.55],[14.45,ySew(4.55),4.64],[14.45,3.20,4.64]]);
-cnt('Трійник Ø110/50',4);cnt('Трійник Ø110/110',2);cy('sw',14.45,3.2,4.64,0.075,0.04,PX.sw,'y');cnt('Вентиляційний вихід Ø110');
+run('sw',PX.sw,0.055,[[13.73,ySew(4.55),4.55],[14.45,ySew(4.55),4.55],[14.45,ySew(4.55),4.64],[14.45,3.75,4.64]]);
+cnt('Трійник Ø110/50',4);cnt('Трійник Ø110/110',2);cy('sw',14.45,3.75,4.64,0.075,0.04,PX.sw,'y');cnt('Вентиляційний вихід Ø110');
 tag('sw','Вентстояк Ø110 (над дахом)',14.45,3.5,4.64,'#8d7b68');tag('sw','Мийка Ø50',14.25,0.6,0.55,'#8d7b68');tag('sw','Унітаз Ø110',13.73,0.4,4.35,'#8d7b68');
 
 /* ====================== 3. ВОДОПОСТАЧАННЯ ====================== */
@@ -1097,7 +1097,7 @@ kb('Кутова глуха шафа',0,()=>B(14.87,15.22,1.5,2.25,0.38,0.73,M.u
 const TIP=document.createElement('div');TIP.id='mtip';document.body.appendChild(TIP);let tipT=0;
 function visDeep(o){while(o){if(!o.visible)return false;o=o.parent;}return true;}
 function pick(cx,cy){const nd=V(cx/innerWidth*2-1,-(cy/innerHeight)*2+1,0.5);ray.setFromCamera(nd,cam);
- return ray.intersectObjects([WL,FU,FL,gr].concat(LAY.map(l=>MG[l[0]])),true).filter(h=>h.object.isMesh&&h.object.material!==MGL&&h.object.material!==GHOST&&h.object.material!==PLGH&&!(xr&&h.object===gr)&&visDeep(h.object));}
+ return ray.intersectObjects([WL,FU,FL,gr].concat(XTRA,LAY.map(l=>MG[l[0]])),true).filter(h=>h.object.isMesh&&h.object.material!==MGL&&h.object.material!==GHOST&&h.object.material!==PLGH&&!(xr&&h.object===gr)&&visDeep(h.object));}
 function showTip(t,cx,cy){TIP.innerHTML='<b>'+t+'</b>';TIP.style.left=(cx===undefined?innerWidth/2-120:Math.min(innerWidth-270,Math.max(8,cx-120)))+'px';TIP.style.top=(cy===undefined?innerHeight*0.42:Math.max(8,cy-70))+'px';TIP.style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>TIP.style.opacity=0,2600);}
 function identify(cx,cy){const hs=pick(cx,cy);if(!hs.length)return;const o=hs[0].object;if(o.userData.sw){toggleRoom(o.userData.sw);return;}if(o.userData.panel){nextScene();showTip('Панель: сценарій «'+SCENES[SCN].n+'»',cx,cy);return;}let nm=o.userData.nm,st=null,ly=null;
  for(let q=o;q;q=q.parent){if(st===null&&q.userData&&q.userData.st!==undefined)st=q.userData.st;const L=LAY.find(l=>MG[l[0]]===q);if(L)ly=L;}
@@ -1379,6 +1379,82 @@ bCut.onclick=()=>{cut=!cut;CLIP.constant=cut?CUTH:100;CAPS.visible=cut;bCut.text
 document.getElementById('bTop').onclick=()=>setView({tg:[7.8,0,2.55],th:0,ph:0.02,rd:innerHeight>innerWidth?30:17});
 document.getElementById('bFront').onclick=()=>setView({tg:[7.8,0.9,2.55],th:0,ph:1.32,rd:innerHeight>innerWidth?32:17});
 startMep();
-window.__dbg={setStage:setStage,setScene:setScene,walkSet:walkSet,drill:drill,drillReset:drillReset,setTime:setTime,setFlow:setFlow,heatCalc:heatCalc,toggleRoom:toggleRoom,WK:WK,DOORS:DOORS,identify:identify,blocked:blocked,setDoor:setDoor,SG:SG,FU:FU,WL:WL,LAY:LAY,STAGES:STAGES,BOM:BOM,BL:BL,setView:setView,req:req,DIMS:DIMS,R:R,get cam(){return cam;}};
+const XTRA=[];
+/* ================== ДАХ І ТЕРАСА ================== */
+
+const ROOF=new THREE.Group(),TER=new THREE.Group();S.add(ROOF);S.add(TER);XTRA.push(ROOF,TER);ROOF.visible=false;
+const RF={t:Math.tan(30*Math.PI/180),y0:2.95,zr:2.55,th:0.25,xa:-0.4,xb:16.0,zn:-0.35,zs:5.7,cx1:3.9,cx2:12.5,cz:8.4,ct:Math.tan(5*Math.PI/180)};
+function rnm(o,n){o.userData.nm=n;o.traverse&&o.traverse(c=>{if(c.isMesh&&!c.userData.nm)c.userData.nm=n;});return o;}
+/* металочерепиця: фальцеві хвилі вздовж схилу */
+function tileTex(){const c=document.createElement('canvas');c.width=64;c.height=256;const g=c.getContext('2d');
+ g.fillStyle='#41464d';g.fillRect(0,0,64,256);const gr=g.createLinearGradient(0,0,64,0);gr.addColorStop(0,'rgba(255,255,255,0.10)');gr.addColorStop(0.5,'rgba(0,0,0,0.12)');gr.addColorStop(1,'rgba(255,255,255,0.10)');
+ g.fillStyle=gr;g.fillRect(0,0,64,256);g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(0,0,64,6);g.fillStyle='rgba(255,255,255,0.08)';g.fillRect(0,6,64,3);
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
+const TT=tileTex();
+const MRT=new THREE.MeshStandardMaterial({map:TT,roughness:0.5,metalness:0.35});
+const MFAS=mat('#3a3f46',0.6),MSOF=mat('#b08a62',0.7),MGUT=mat('#2f3338',0.4),MPOST=mat('#a27a52',0.65),MDECK=mat('#8f6b4a',0.8),MDECK2=mat('#9c7754',0.8),MDKS=mat('#5d4632',0.9);
+/* похила плита: від (z1,y1) до (z2,y2) по верху, товщина th униз по нормалі */
+function slab(x1,x2,z1,y1,z2,y2,th,mats,par,rep){const L=Math.hypot(z2-z1,y2-y1),a=Math.atan2(y2-y1,z2-z1);
+ const ms=mats.map(m=>m===MRT?(()=>{const q=MRT.clone();q.map=TT.clone();q.map.needsUpdate=true;q.map.repeat.set((x2-x1)/0.36,L/0.35);return q;})():m);
+ const me=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,th,L),ms);me.rotation.x=-a;
+ const nz=-Math.sin(-a),ny=Math.cos(a);me.position.set((x1+x2)/2,(y1+y2)/2-ny*th/2,(z1+z2)/2+Math.sin(a)*th/2);
+ me.castShadow=true;me.receiveShadow=true;par.add(me);return me;}
+const yRoof=z=>RF.y0+(RF.zr-Math.abs(z-RF.zr))*RF.t;
+{const P=[MFAS,MFAS,MRT,MSOF,MFAS,MFAS];
+ /* кільцевий пояс / підвищення стін під мауерлат */
+ [[0,15.6,0,0.38],[0,15.6,4.72,5.1],[0,0.38,0.38,4.72],[15.22,15.6,0.38,4.72]].forEach(q=>rnm(B(q[0],q[1],2.3,2.82,q[2],q[3],MW,ROOF),'Армопояс і мауерлат 150×150'));
+ /* фронтони */
+ [[0,0.38],[15.22,15.6]].forEach(q=>{const sh=new THREE.Shape();sh.moveTo(0,2.62);sh.lineTo(5.1,2.62);sh.lineTo(RF.zr,yRoof(RF.zr)-0.3);sh.closePath();
+  const g=new THREE.ExtrudeGeometry(sh,{depth:q[1]-q[0],bevelEnabled:false});const me=new THREE.Mesh(g,MW);me.rotation.y=Math.PI/2;me.position.set(q[0],0,0);
+  /* Shape у площині (x=z, y=y); після повороту на 90° вісь x→-z: дзеркалимо */
+  me.scale.set(1,1,1);me.rotation.y=-Math.PI/2;me.position.set(q[1],0,0);me.castShadow=me.receiveShadow=true;ROOF.add(rnm(me,'Фронтон (газоблок, утеплення, штукатурка)'));});
+ /* північний схил */
+ rnm(slab(RF.xa,RF.xb,RF.zn,yRoof(0)-(0-RF.zn)*RF.t,RF.zr,yRoof(RF.zr),RF.th,P,ROOF),'Покрівля: металочерепиця 0,5 мм, крокви 50×150 крок 600, ухил 30°');
+ /* південний схил до стіни + звиси обабіч навісу */
+ rnm(slab(RF.xa,RF.xb,RF.zr,yRoof(RF.zr),5.1,yRoof(5.1),RF.th,P,ROOF),'Покрівля: металочерепиця 0,5 мм, крокви 50×150 крок 600, ухил 30°');
+ [[RF.xa,RF.cx1],[RF.cx2,RF.xb]].forEach(q=>rnm(slab(q[0],q[1],5.1,yRoof(5.1),RF.zs,yRoof(5.1)-(RF.zs-5.1)*RF.t,RF.th,P,ROOF),'Звис покрівлі 600'));
+ /* гребінь */
+ const rg=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,RF.xb-RF.xa,12,1,false,0,Math.PI),MFAS);rg.rotation.z=Math.PI/2;rg.rotation.x=0;rg.position.set((RF.xa+RF.xb)/2,yRoof(RF.zr)+0.01,RF.zr);ROOF.add(rnm(rg,'Гребінь'));
+ /* навіс над терасою: продовження південного схилу під 5° */
+ const yc=z=>yRoof(5.1)-(z-5.1)*RF.ct;
+ rnm(slab(RF.cx1,RF.cx2,5.1,yRoof(5.1),RF.cz,yc(RF.cz),0.12,[MFAS,MFAS,MRT,MSOF,MFAS,MFAS],ROOF),'Навіс тераси: металочерепиця по латах, ухил 5°');
+ for(let x=RF.cx1+0.08;x<RF.cx2;x+=0.95)rnm(slab(x-0.03,x+0.03,5.1,yc(5.1)-0.12,8.32,yc(8.32)-0.12,0.15,[MPOST,MPOST,MPOST,MPOST,MPOST,MPOST],ROOF),'Крокви навісу 60×150');
+ const zb=8.25,yb=yc(8.33)-0.12-0.02;rnm(B(RF.cx1,RF.cx2,yb-0.22,yb,zb-0.08,zb+0.08,MPOST,ROOF),'Прогін навісу: клеєний брус 160×220');
+ [4.0,8.2,12.4].forEach(x=>rnm(B(x-0.07,x+0.07,-0.04,yb-0.22,zb-0.07,zb+0.07,MPOST,ROOF),'Стовп тераси: клеєний брус 140×140 на бетонній опорі'));
+ /* жолоби та водостоки */
+ const gut=(x1,x2,z,y)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.065,0.065,x2-x1,10,1,true,Math.PI/2,Math.PI),MGUT);c.rotation.z=Math.PI/2;c.position.set((x1+x2)/2,y,z);c.castShadow=true;ROOF.add(rnm(c,'Жолоб Ø125'));};
+ const dp=(x,z,y)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,y+0.2,10),MGUT);c.position.set(x,(y-0.2)/2,z);ROOF.add(rnm(c,'Водостічна труба Ø90'));};
+ const yN=yRoof(0)-(0-RF.zn)*RF.t-0.2,yS=yRoof(5.1)-(RF.zs-5.1)*RF.t-0.2;
+ gut(RF.xa,RF.xb,RF.zn-0.05,yN);dp(RF.xa+0.15,-0.08,yN);dp(RF.xb-0.15,-0.08,yN);
+ gut(RF.xa,RF.cx1,RF.zs+0.05,yS);gut(RF.cx2,RF.xb,RF.zs+0.05,yS);dp(RF.xa+0.15,5.18,yS);dp(RF.xb-0.15,5.18,yS);
+ const yC=yc(RF.cz)-0.1;gut(RF.cx1,RF.cx2,RF.cz+0.05,yC);dp(RF.cx1+0.1,RF.cz+0.05,yC);dp(RF.cx2-0.1,RF.cz+0.05,yC);
+ /* світильники в навісі */
+ [6.0,10.4].forEach(x=>[6.2,7.4].forEach(z=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.02,16),new THREE.MeshBasicMaterial({color:0xfff1d6}));l.position.set(x,yc(z)-0.13,z);ROOF.add(rnm(l,'Світильник тераси IP65'));}));
+}
+/* тераса: дошка 140 мм вздовж фасаду, x 0…12,5 (перед кухнею — септик і колодязь лишаються відкритими) */
+{const x1=0,x2=12.5,z1=5.1,z2=8.4,top=-0.04;
+ rnm(B(x1,x2,-0.215,top-0.03,z1,z2,MDKS,TER),'Каркас тераси: лаги 50×150 на гвинтових палях');
+ let i=0;for(let z=z1;z<z2-0.01;z+=0.146,i++)rnm(B(x1,x2,top-0.03,top,z,Math.min(z+0.14,z2),i%3?MDECK:MDECK2,TER),'Терасна дошка: термоясен 140×26');
+ rnm(B(x1,x2,-0.215,top,z2,z2+0.025,MDKS,TER),'Торцева дошка');rnm(B(x1-0.025,x1,-0.215,top,z1,z2+0.025,MDKS,TER),'Торцева дошка');rnm(B(x2,x2+0.025,-0.215,top,z1,z2+0.025,MDKS,TER),'Торцева дошка');
+ rnm(B(5.2,7.2,-0.215,-0.13,z2+0.025,z2+0.36,MDECK,TER),'Сходинка');
+ /* меблі тераси під навісом */
+ const T=rnm(new THREE.Group(),'Меблі тераси');TER.add(T);
+ B(9.6,11.2,0.71,0.75,6.4,7.3,MDECK2,T);[[9.7,6.5],[11.1,6.5],[9.7,7.2],[11.1,7.2]].forEach(p=>B(p[0]-0.03,p[0]+0.03,top,0.71,p[1]-0.03,p[1]+0.03,MGUT,T));
+ [[9.6,11.2,6.0,6.3],[9.6,11.2,7.4,7.7]].forEach(q=>{B(q[0],q[1],0.42,0.46,q[2],q[3],MDECK2,T);B(q[0]+0.05,q[0]+0.1,top,0.42,q[2]+0.05,q[3]-0.05,MGUT,T);B(q[1]-0.1,q[1]-0.05,top,0.42,q[2]+0.05,q[3]-0.05,MGUT,T);});
+ [[1.2,6.2],[2.6,6.2]].forEach(p=>{B(p[0]-0.33,p[0]+0.33,0.18,0.3,p[1],p[1]+1.9,mat('#d9d3c7',0.9),T);B(p[0]-0.33,p[0]+0.33,0.3,0.75,p[1],p[1]+0.12,mat('#d9d3c7',0.9),T);});
+ [[4.1,5.35],[12.2,5.35]].forEach(p=>{B(p[0]-0.2,p[0]+0.2,top,0.45,p[1]-0.2,p[1]+0.2,mat('#6b6b6b',0.8),T);const s=new THREE.Mesh(new THREE.SphereGeometry(0.32,12,10),mat('#4f7a45',0.9));s.position.set(p[0],0.72,p[1]);s.castShadow=true;T.add(s);});
+ T.traverse(c=>{if(c.isMesh)c.userData.nm='Меблі тераси';});}
+/* фанова труба: вихід ≥ 0,5 м над покрівлею */
+/* керування */
+const bRoof=document.createElement('button');bRoof.id='bRoof';bRoof.textContent='Дах і тераса';document.getElementById('bFront').after(bRoof);
+function setRoof(on,fly){ROOF.visible=on;bRoof.classList.toggle('on',on);shadowDirty=true;
+ if(on&&fly&&!WK.on)setView({tg:[7.8,1.6,4.2],th:-0.55,ph:1.08,rd:innerHeight>innerWidth?34:22,keepRoof:1});req();}
+bRoof.onclick=()=>setRoof(!ROOF.visible,true);
+const _sv=setView;setView=function(v,i){if(!v.keepRoof&&!WK.on&&ROOF.visible)setRoof(false);return _sv(v,i);};
+document.getElementById('bFront').onclick=()=>setView({tg:[7.8,0.9,2.55],th:0,ph:1.32,rd:innerHeight>innerWidth?32:17,keepRoof:1});
+const _ws=walkSet;walkSet=function(on){if(on&&!WK.on){WK.roofSv=ROOF.visible;ROOF.visible=true;}else if(!on&&WK.on){ROOF.visible=WK.roofSv;}_ws(on);bRoof.classList.toggle('on',ROOF.visible);};
+document.getElementById('bWalk').onclick=()=>walkSet(true);
+
+window.__dbg={ROOF:ROOF,TER:TER,setRoof:setRoof,setStage:setStage,setScene:setScene,walkSet:walkSet,drill:drill,drillReset:drillReset,setTime:setTime,setFlow:setFlow,heatCalc:heatCalc,toggleRoom:toggleRoom,WK:WK,DOORS:DOORS,identify:identify,blocked:blocked,setDoor:setDoor,SG:SG,FU:FU,WL:WL,LAY:LAY,STAGES:STAGES,BOM:BOM,BL:BL,setView:setView,req:req,DIMS:DIMS,R:R,get cam(){return cam;}};
 })();
 </script></body></html>
