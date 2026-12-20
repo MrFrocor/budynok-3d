@@ -1496,7 +1496,7 @@ function fireplace(F){const W=[],dir=F.dir,X=(a,b)=>{const p=F.xw+dir*a,q=F.xw+d
  const cp=B(xc-0.1,xc+0.1,ytop+0.06,ytop+0.22,zc-0.1,zc+0.1,MCP,ROOF);cp.userData.nm='Ковпак димоходу з іскрогасником';vOn(cp);
  const ap=B(xc-0.30,xc+0.30,yRoof(zc)-0.02,yRoof(zc)+0.10,zc-0.30,zc+0.30,mat('#3a3f46',0.5,0.3),ROOF);ap.userData.nm='Примикання покрівлі до димоходу (фартух)';vOn(ap);
  const PXa=PX.duct||mat('#b8c0c8',0.5,0.4),fl=SG.fl?Object.values(SG.fl)[0]:FU,dn='Підведення зовнішнього повітря до топки Ø125';
- tube(fl,PXa,0.0625,[xc,0.30,f2-0.1],[xc,-0.10,f2-0.1],dn);tube(fl,PXa,0.0625,[xc,-0.10,f2-0.1],[xc,-0.10,5.25],dn);
+ const ax=F.ax||xc,ay=F.ay||-0.10;tube(fl,PXa,0.0625,[ax,0.30,f2-0.1],[ax,ay,f2-0.1],dn);tube(fl,PXa,0.0625,[ax,ay,f2-0.1],[ax,ay,5.25],dn);if(ay<-0.12)tube(fl,PXa,0.0625,[ax,ay,5.25],[ax,-0.06,5.25],dn);
  const L=new THREE.PointLight(0xff8a3a,0,6,2);L.position.set(F.xw+dir*0.9,0.8,fc);S.add(L);return L;}
 const isN=(o,s)=>(o.userData.nm||'').indexOf(s)===0;
 
@@ -1527,7 +1527,7 @@ VR.fls[2]=fireplace({xw:11.98,dir:-1,z1:2.40,z2:3.50,f1:2.55,f2:3.35,zc:2.9,nm:'
 }
 /* ===== ВАРІАНТ 3: камін-студія — камін на західній стіні вітальні (стик дитячої та холу), диван обличчям до вогню ===== */
 VC=VR.P[3]={on:[],off:[],mv:[]};
-VR.fls[3]=fireplace({xw:8.28,dir:1,z1:2.00,z2:3.40,f1:2.30,f2:3.10,zc:2.95,nm:'Камін: портал 1400 × 2300 на стіні з дитячою й холом, облицювання штучним каменем'});
+VR.fls[3]=fireplace({xw:8.28,dir:1,z1:2.00,z2:3.40,f1:2.30,f2:3.10,zc:2.95,ax:8.45,ay:-0.25,nm:'Камін: портал 1400 × 2300 на стіні з дитячою й холом, облицювання штучним каменем'});
 {/* розетка на цій стіні (z 3,0) потрапляє в портал — прибрана разом зі стельовою гілкою */
  vOff(mepAll((o,b,l)=>l==='sk'&&b.min.x>=8.27&&b.min.z>=2.98&&b.max.z<=3.02&&b.max.x<=10.31));
  /* термостат: z 2,0 → 1,6, збоку від порталу */
@@ -1546,20 +1546,230 @@ VR.fls[3]=fireplace({xw:8.28,dir:1,z1:2.00,z2:3.40,f1:2.30,f2:3.10,zc:2.95,nm:'�
  vMove(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.96,11.98,0.92,1.52,2.54,3.36)),o=>V(20.85-2*o.position.x,0.52,-0.25));
  vOff(mepAll((o,b,l)=>l==='sm'&&inBox(b,11.89,11.91,1.54,2.23,3.29,3.97)));
 }
+/* ===== ВАРІАНТ 3 — доповнення: пральня в гардеробній, шафа-перегородка з двох боків, дитяча, тепла підлога в холі, санвузол ===== */
+{const P3=VC;P3.dims=[];P3.dn=[];P3.bomOff={};
+ const B00=JSON.parse(JSON.stringify(BOM));
+ function bomDiff(a,b){const d={};Object.keys(b).forEach(s=>Object.keys(b[s]).forEach(k=>{const e=b[s][k],o=(a[s]&&a[s][k])||{L:0,n:0,b:0},x={L:e.L-o.L,n:e.n-o.n,b:e.b-o.b};
+  if(Math.abs(x.L)>1e-6||x.n||x.b)(d[s]||(d[s]={}))[k]=x;}));return d;}
+ function bomRestore(a){Object.keys(BOM).forEach(s=>delete BOM[s]);Object.assign(BOM,JSON.parse(JSON.stringify(a)));}
+ const near=(p,x,y,z)=>Math.abs(p.x-x)<0.004&&Math.abs(p.y-y)<0.004&&Math.abs(p.z-z)<0.004;
+ const F3=(x1,x2,y1,y2,z1,z2,m,nm,par)=>{const me=B(x1,x2,y1,y2,z1,z2,m,par||FU);if(nm)me.userData.nm=nm;return vOn(me);};
+ const C3=(x,z,y1,y2,r1,r2,m,nm,seg)=>{const me=CY(x,z,y1,y2,r1,r2,m,FU,seg||24);if(nm)me.userData.nm=nm;return vOn(me);};
+ function vBuild(par,nm,f){const n0=par.children.length;f();const a=par.children.slice(n0);a.forEach(m=>{if(nm&&!m.userData.nm)m.userData.nm=nm;vOn(m);});return a;}
+ /* розмірні лінії меблів: старі ховаються, нові показуються лише у варіанті */
+ function dimOff(x1,x2,y1,y2,z1,z2){DIMS.forEach(D=>{const c=D.c;if(D.fu!==undefined&&c.x>=x1&&c.x<=x2&&c.y>=y1&&c.y<=y2&&c.z>=z1&&c.z<=z2)P3.dims.push(D);});}
+ const idm=(...a)=>{const D=itemDims(...a);D.thr0=D.thr;D.thr=-1;P3.dn.push(D);return D;};
+ /* мережі: нове кладемо в окрему підгрупу етапу (видима лише у варіанті), потоки — туди ж */
+ const VSUB={};
+ function vSub(l,st){const k=l+'|'+st;if(VSUB[k])return VSUB[k];const o=STG;STG=st;const g=G(l);STG=o;const s=new THREE.Group();g.add(s);vOn(s);return VSUB[k]=s;}
+ function vMep(st,l,f){const o=STG;STG=st;const g=G(l),n0=g.children.length,f0=FLW.length;f();STG=o;const s=vSub(l,st);
+  g.children.slice(n0).forEach(c=>{if(c!==s)s.add(c);});FLW.slice(f0).forEach(q=>q.g=s);}
+ /* прибрані ділянки мереж: ховаємо, віднімаємо з відомості, гасимо потоки по них */
+ function stOf(o){for(let q=o;q;q=q.parent)if(q.userData&&q.userData.st!==undefined)return q.userData.st;return null;}
+ function vOffM(list){vOff(list);list.forEach(m=>{const nm=m.userData.nm,st=stOf(m);if(!nm||st===null||!BOM[st]||!BOM[st][nm]||!(BOM[st][nm].L>0))return;
+  const d=(P3.bomOff[st]||(P3.bomOff[st]={}))[nm]||(P3.bomOff[st][nm]={L:0,n:0,b:0});
+  if(m.geometry.type==='CylinderGeometry'&&m.geometry.parameters.height===1)d.L-=m.scale.y;else if(m.geometry.type==='SphereGeometry')d.b-=1;});}
+ function bomAdj(st,nm,n){const d=(P3.bomOff[st]||(P3.bomOff[st]={}))[nm]||(P3.bomOff[st][nm]={L:0,n:0,b:0});d.n+=n;}
+ function flowOff(l,test){FLW.forEach(f=>{if(f.l===l&&test(f.P)){const s=new THREE.Group();f.g.add(s);f.g=s;VC.off.push(s);}});}
+ function tagAt(l,x,y,z){const r=[];Object.values(SG[l]).forEach(g=>g.traverse(o=>{if(o.isSprite&&Math.abs(o.position.x-x)<0.01&&Math.abs(o.position.y-y)<0.01&&Math.abs(o.position.z-z)<0.01)r.push(o);}));return r;}
+
+ /* ---------- 1. двері хол → кухня-студія: прибрано полотно, лишається відкритий проріз ---------- */
+ DOORS.filter(d=>Math.abs(d.c.x-8.155)<0.06&&Math.abs(d.c.z-3.96)<0.06).forEach(d=>vOff([d.PV]));
+
+ /* ---------- 2. шафа-перегородка, бік холу: двері, шухляди, дзеркало на повний зріст ---------- */
+ vOff(findM(WL,(o,b)=>inBox(b,4.34,7.07,0.03,2.27,3.199,3.236)));
+ {const nm='Шафа-перегородка, бік холу: верхній одяг, шухляди, двері-дзеркало на повний зріст',u0=4.35,w=(7.06-4.35)/6,z0=3.2,z1=3.219,z2=3.233;
+  const W=(a,b,y1,y2,za,zb,m,n)=>F3(a,b,y1,y2,za,zb,m,n||nm,WL);
+  ['d','d','dr','m','dr','d'].forEach((t,i)=>{const a=u0+i*w+0.003,b=u0+(i+1)*w-0.003,hx=i%2===0?b-0.04:a+0.028;
+   if(t==='d'){W(a,b,0.04,2.26,z0,z1,MOAKC);W(hx,hx+0.012,0.95,1.35,z1,z2,MBLKC);}
+   if(t==='m'){W(a,b,0.04,2.26,z0,z1,MOAKC);W(a+0.035,b-0.035,0.10,2.20,z1,z1+0.004,M.mir,'Двері шафи з дзеркалом на повний зріст (навпроти вхідних дверей)');W(hx,hx+0.012,0.85,1.45,z1+0.004,z2+0.004,MBLKC);}
+   if(t==='dr'){const h=(0.92-0.04)/4;for(let j=0;j<4;j++){const y1=0.04+j*h+0.003,y2=y1+h-0.006,c=(a+b)/2;
+     W(a,b,y1,y2,z0,z1,MOAKC,'Шухляди: шапки, рукавички, шарфи, сумки');W(c-0.09,c+0.09,y2-0.05,y2-0.038,z1,z2,MBLKC);}
+    W(a,b,0.925,2.26,z0,z1,MOAKC);W(hx,hx+0.012,1.25,1.65,z1,z2,MBLKC);}});}
+
+ /* ---------- 3. шафа-перегородка, бік дитячої (глибина 400): та сама стіна-шафа з другого боку ---------- */
+ vOff(findM(FU,(o,b)=>inBox(b,4.35,4.99,-0.01,1.81,2.03,2.73)));dimOff(4.35,4.99,0,1.8,2.03,2.73);
+ {const nm='Шафа дитячої — друга сторона шафи-перегородки: штанги, полиці, шухляди, відкрита ніша',z0=2.35,zf=2.332,u0=4.33,w=(6.86-4.33)/5;
+  F3(u0,6.354,0,2.29,z0,2.75,M.wh,nm);
+  const knob=(x,y)=>F3(x-0.016,x+0.016,y-0.016,y+0.016,zf-0.016,zf,M.oakD,nm);
+  const door=(a,b,y1,y2,m,kx)=>{F3(a,b,y1,y2,zf,z0,m,nm);knob(kx,Math.max(y1+0.25,1.05));};
+  const drw=(a,b,m)=>{const h=(0.84-0.06)/3;for(let j=0;j<3;j++){const y1=0.06+j*h+0.003,y2=y1+h-0.006;F3(a,b,y1,y2,zf,z0,m,nm);knob((a+b)/2,y2-0.07);}};
+  for(let i=0;i<4;i++){const a=u0+i*w+0.003,b=u0+(i+1)*w-0.003,kx=i%2?a+0.05:b-0.05;
+   if(i===0)door(a,b,0.06,2.27,M.pB,kx);
+   if(i===1){drw(a,b,M.pY);door(a,b,0.845,2.27,M.pG,kx);}
+   if(i===2)door(a,b,0.06,2.27,M.pP,kx);
+   if(i===3){drw(a,b,M.pB);door(a,b,0.845,2.27,M.pG,kx);}}
+  F3(u0,6.354,0,0.06,zf-0.002,z0,M.wh,nm);
+  /* відкрита ніша: книжки й іграшки */
+  const a=6.354,b=6.86;F3(a,b,0,2.29,2.70,2.75,M.wh,nm);F3(a,a+0.018,0,2.29,z0,2.70,M.wh,nm);F3(b-0.018,b,0,2.29,z0,2.70,M.wh,nm);
+  F3(a,b,2.27,2.29,z0,2.70,M.wh,nm);F3(a,b,0,0.06,z0,2.70,M.wh,nm);
+  const cols=['#e2bdb0','#a6c2ca','#e6d299','#b6c8ab','#c9a0dc','#f0a868'];
+  [0.40,0.80,1.20,1.60,1.98].forEach((y,k)=>{F3(a+0.018,b-0.018,y,y+0.02,z0+0.01,2.70,M.wh,nm);
+   if(k%2===0){let x=a+0.04;for(let j=0;j<7&&x<b-0.07;j++){const t=0.025+((j*37+k*11)%3)*0.008,h=0.18+((j*13+k)%4)*0.03;F3(x,x+t,y+0.02,y+0.02+h,2.45,2.68,mat(cols[(j+k)%6],0.8),'Книжки');x+=t+0.006;}}
+   else{F3(a+0.05,a+0.22,y+0.02,y+0.18,2.42,2.68,mat(cols[k%6],0.85),'Коробка з іграшками');F3(a+0.27,b-0.05,y+0.02,y+0.18,2.42,2.68,mat(cols[(k+3)%6],0.85),'Коробка з іграшками');}});
+  idm(4.33,6.86,0,2.29,2.33,2.75,{tz:'z1',hf:['nz'],th:0.045});}
+
+ /* ---------- 4. дитяча: ліжко під вікном біля стіни, стіл для навчання, лише килим у центрі ---------- */
+ vOff(findM(FU,(o,b)=>inBox(b,4.35,5.13,-0.01,0.81,0.41,1.93)));dimOff(4.35,5.13,0,0.81,0.41,1.93);          /* ліжечко */
+ vOff(findM(FU,(o,b)=>inBox(b,7.41,8.02,-0.01,1.07,0.44,1.46)));dimOff(7.41,8.02,0,1.07,0.44,1.46);          /* пеленальний столик з комодом */
+ vOff(findM(FU,(o,b)=>inBox(b,5.67,6.69,-0.01,0.61,0.39,0.74)));dimOff(5.67,6.69,0,0.61,0.39,0.74);          /* низький комод під вікном (тепер там ліжко) */
+ vOff(findM(FU,(o,b)=>inBox(b,5.60,6.80,-0.01,0.46,1.30,1.94)&&b.max.y>0.02));dimOff(5.6,6.8,0,0.46,1.3,1.94); /* столик і пуфи по центру */
+ {const rug=findM(FU,(o,b)=>inBox(b,5.41,6.99,-0.01,0.02,0.83,2.41))[0];
+  if(rug){vOff([rug]);C3(5.75,1.83,0,0.012,0.45,null,rug.material,'Килимок',48);}}
+ {const nm='Ліжко дитяче 900 × 2000 з шухлядами — під вікном, узголів\u2019ям до стіни';
+  F3(4.38,6.34,0.02,0.30,0.44,1.28,M.wh,nm);F3(4.36,4.40,0.02,0.86,0.42,1.32,M.oak,nm);F3(6.32,6.36,0.02,0.56,0.42,1.32,M.oak,nm);
+  [[4.50,5.30,M.pB],[5.42,6.22,M.pG]].forEach(q=>{F3(q[0],q[1],0.04,0.26,1.28,1.30,q[2],'Шухляда під ліжком');F3((q[0]+q[1])/2-0.08,(q[0]+q[1])/2+0.08,0.20,0.215,1.30,1.312,M.oakD,'Шухляда під ліжком');});
+  F3(4.41,6.31,0.30,0.47,0.45,1.29,M.sheet,nm);F3(4.86,6.31,0.45,0.52,0.44,1.30,M.pB,nm);F3(4.45,4.82,0.47,0.60,0.54,1.20,M.sheet,nm);
+  idm(4.36,6.36,0,0.86,0.42,1.32,{yt:0.52,tz:'z2',hf:['pz','px'],th:0.042});}
+ {const nm='Стіл для навчання 1200 × 580: світло з вікна зліва, розетка над столом';
+  F3(7.43,8.01,0.72,0.75,0.60,1.80,M.oak,nm);F3(7.46,8.00,0,0.72,0.60,0.62,M.wh,nm);F3(7.97,8.00,0.30,0.72,0.62,1.40,M.wh,nm);
+  F3(7.46,8.00,0,0.72,1.40,1.78,M.wh,nm);[0,1,2].forEach(j=>{const y1=0.03+j*0.23,y2=y1+0.22;F3(7.44,7.46,y1,y2,1.41,1.77,M.pY,'Тумба з шухлядами');F3(7.432,7.44,y2-0.06,y2-0.045,1.53,1.65,M.oakD,'Тумба з шухлядами');});
+  F3(7.78,8.01,1.30,1.32,0.70,1.70,M.oak,'Полиця над столом');
+  {let z=0.74;['#a6c2ca','#e2bdb0','#e6d299','#b6c8ab','#8e916f','#c9a0dc','#a6c2ca'].forEach((c,j)=>{const t=0.03+(j%3)*0.01;F3(7.82,7.99,1.32,1.52+(j%2)*0.04,z,z+t,mat(c,0.8),'Підручники');z+=t+0.005;});}
+  C3(7.90,1.62,0.75,0.765,0.065,0.075,M.blk,'Настільна лампа');C3(7.90,1.62,0.765,1.10,0.008,0.008,M.blk,'Настільна лампа');C3(7.84,1.62,1.04,1.12,0.03,0.075,M.pY,'Настільна лампа');
+  const cn='Крісло для навчання (регулюється за зростом)';
+  C3(7.18,1.20,0.02,0.05,0.24,0.24,M.blk,cn);C3(7.18,1.20,0.05,0.42,0.025,0.025,M.blk,cn);F3(6.98,7.38,0.42,0.48,1.00,1.40,M.pG,cn);F3(6.95,6.99,0.55,0.95,1.03,1.37,M.pG,cn);
+  idm(7.43,8.01,0,0.75,0.60,1.80,{tx:'x1',tz:'z2',hf:['nx','pz'],th:0.04});}
+
+ /* ---------- 5. гардеробна: відкриті полиці замість шафи з дверцятами + пральня ---------- */
+ vOff(findM(FU,(o,b)=>inBox(b,0.97,4.07,-0.01,2.26,0.39,0.99)));dimOff(0.97,4.07,0,2.26,0.39,0.99);
+ {const nm='Гардеробна: відкриті полиці й штанги (без дверцят)',z1=0.40,z2=0.95;
+  [0.98,1.78,2.60,3.38].forEach(x=>F3(x,x+0.022,0,2.25,z1,z2,M.oak,nm));F3(0.98,3.402,2.23,2.25,z1,z2,M.oak,nm);
+  const cl=['#6f7f8c','#d9d3c8','#8b6f5b','#e6e2db','#3f4447','#b7a48c','#9aa79a','#c9c4ba','#a8735a','#e4dccf'];
+  const hang=(xa,xb,yr,yb,k)=>{F3(xa,xb,yr,yr+0.016,0.66,0.676,M.chrome,'Штанга');let x=xa+0.03,j=0;while(x<xb-0.06){const t=0.035+((j*7+k)%3)*0.012;F3(x,x+t,yb+((j*5+k)%3)*0.06,yr-0.03,0.48,0.86,mat(cl[(j+k)%10],0.95),'Одяг на вішаках');x+=t+0.012;j++;}};
+  /* A: дві штанги — сорочки й штани */
+  F3(1.002,1.78,2.04,2.06,z1,z2,M.oak,nm);hang(1.002,1.78,1.96,1.18,1);F3(1.002,1.78,1.07,1.09,z1,z2,M.oak,nm);hang(1.002,1.78,1.00,0.30,4);
+  /* B: полиці зі складеним одягом */
+  [0.05,0.40,0.75,1.10,1.45,1.80,2.06].forEach((y,k)=>{F3(1.802,2.60,y,y+0.02,z1,z2,M.oak,nm);
+   if(y<2.0){F3(1.85,2.17,y+0.02,y+0.13+(k%3)*0.03,0.45,0.88,mat(cl[k%10],0.95),'Складений одяг');F3(2.22,2.55,y+0.02,y+0.10+((k+1)%3)*0.04,0.45,0.88,mat(cl[(k+5)%10],0.95),'Складений одяг');}});
+  /* C: довгий одяг і кошики для брудної білизни */
+  F3(2.622,3.38,2.04,2.06,z1,z2,M.oak,nm);hang(2.622,3.38,1.96,0.62,7);
+  F3(2.66,2.99,0,0.45,0.46,0.90,mat('#e4dccf',0.95),'Кошик для брудної білизни: світле');F3(3.03,3.36,0,0.45,0.46,0.90,mat('#5c6670',0.95),'Кошик для брудної білизни: темне');
+  idm(0.98,3.40,0,2.25,0.40,0.95,{hf:['pz'],th:0.05});}
+ {/* колона: пральна машина + сушильна з тепловим насосом; полиця для засобів; сушарка-ліана під стелею */
+  const wm='Пральна машина 600 × 600 (перенесена з санвузла)',dm='Сушильна машина з тепловим насосом: без витяжки, конденсат — у сифон пральної';
+  const disc=(y,z,r,m,n)=>{const d=CY(3.74,0,0,0.44,r,null,m,FU,40);d.rotation.x=Math.PI/2;d.position.set(3.74,y,z);d.scale.set(1,0.03/0.44,1);d.userData.nm=n;vOn(d);};
+  F3(3.44,4.04,0.02,0.85,0.44,1.04,M.wh,wm);F3(3.46,4.02,0.74,0.83,1.04,1.044,M.wh2,wm);disc(0.42,1.055,0.215,M.chrome,wm);disc(0.42,1.066,0.17,mat('#2d3436',0.05,0.3),wm);
+  F3(3.44,4.04,0.85,0.87,0.44,1.04,M.wh2,'Комплект для встановлення сушарки на пральну (з висувною поличкою)');
+  F3(3.44,4.04,0.87,1.72,0.44,1.04,M.wh,dm);F3(3.46,4.02,1.61,1.70,1.04,1.044,M.wh2,dm);disc(1.24,1.055,0.20,M.chrome,dm);disc(1.24,1.066,0.16,mat('#2d3436',0.05,0.3),dm);
+  F3(3.44,4.06,1.94,1.96,0.41,0.66,M.oak,'Полиця для пральних засобів');
+  [[3.50,'#4dabf7'],[3.62,'#f8f9fa'],[3.73,'#69db7c']].forEach(q=>F3(q[0],q[0]+0.08,1.96,2.20,0.46,0.58,mat(q[1],0.5),'Пральні засоби'));
+  idm(3.44,4.04,0,1.72,0.44,1.04,{tz:'z2',hf:['pz','nx'],th:0.04});
+  const rn='Сушарка-ліана під стелею: штанги опускаються на шнурах, сушіння — над вільною підлогою, вологу забирає витяжка';
+  F3(1.15,1.19,2.20,2.30,1.15,1.56,M.wh,rn);F3(2.71,2.75,2.20,2.30,1.15,1.56,M.wh,rn);
+  [1.20,1.29,1.38,1.47,1.54].forEach(z=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(0.009,0.009,1.56,8),M.chrome);r.rotation.z=Math.PI/2;r.position.set(1.95,2.21,z);r.userData.nm=rn;FU.add(r);vOn(r);});
+  F3(1.40,1.85,1.86,2.20,1.285,1.295,mat('#a6c2ca',0.95),'Білизна сохне');F3(2.05,2.45,1.92,2.20,1.465,1.475,mat('#e6e2db',0.95),'Білизна сохне');}
+
+ /* ---------- 6. санвузол: пральну прибрано (пенал), унітаз підвісний на інсталяції, рушникосушку замінила тепла стіна з кнопками-гачками ---------- */
+ vOff(findM(FU,(o,b)=>inBox(b,13.39,14.01,-0.01,0.88,2.61,3.26)));dimOff(13.39,14.01,0,0.88,2.61,3.26);
+ vBuild(FU,'Пенал: рушники й побутова хімія (на місці пральної)',()=>{B(13.46,13.98,0,1.90,2.62,2.98,M.wh);fronts('pz',[13.46,13.98,2.62,2.98],13.46,13.98,0.06,1.88,1,2,M.oakL,'k');});
+ idm(13.46,13.98,0,1.90,2.62,2.98,{hf:['pz'],th:0.04});
+ vOff(findM(FU,(o,b)=>inBox(b,13.52,13.94,-0.01,0.84,4.09,4.72)));dimOff(13.52,13.94,0,0.84,4.09,4.72);
+ {const t=TX.tileW.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(0.70/1.2,1.10/1.2);
+  const MT=new THREE.MeshStandardMaterial({map:t,roughness:0.3});
+  F3(13.38,14.08,0,1.10,4.42,4.72,MT,'Інсталяція для підвісного унітаза (рама + прихований бачок) у коробі під плиткою');
+  F3(13.36,14.10,1.10,1.12,4.40,4.72,M.cerG,'Полиця на коробі інсталяції');
+  F3(13.62,13.84,0.92,1.07,4.412,4.42,M.wh,'Кнопка змиву: через її отвір — доступ до крана й арматури бачка');
+  F3(13.64,13.726,0.94,1.05,4.408,4.412,M.cerG,'Кнопка змиву (подвійна)');F3(13.734,13.82,0.94,1.05,4.408,4.412,M.cerG,'Кнопка змиву (подвійна)');
+  const un='Унітаз підвісний (висота сидіння 400 мм)';
+  F3(13.55,13.91,0.22,0.40,4.20,4.42,M.cer,un);
+  const b1=C3(13.73,4.12,0.22,0.40,0.18,0.12,M.cer,un,32);b1.scale.z=1.3;const b2=C3(13.73,4.12,0.40,0.425,0.185,0.185,M.wh,un,32);b2.scale.z=1.3;
+  idm(13.38,14.08,0,1.12,3.88,4.72,{noTop:true,hf:['nz','nx'],th:0.035});}
+ vOff(findM(FU,(o,b)=>inBox(b,15.11,15.21,0.49,1.33,4.04,4.58)));
+ /* кнопки-гачки на теплій стіні: натиснув — висунувся гачок, і на ньому з'являється рушник */
+ const PINS=[];
+ {const MC=M.chrome,HIT=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),TC=['#e4dccf','#a6c2ca','#e6d299','#b6c8ab'];
+  const cylX=(r,L,m)=>{const me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,20),m);me.rotation.z=Math.PI/2;return me;};
+  [3.84,4.05,4.26,4.47].forEach((z,i)=>{const g=new THREE.Group();g.position.set(15.216,1.55,z);FU.add(g);vOn(g);
+   const p={g,k:0,t:0};const nm='Кнопка-гачок для рушника: натисніть, щоб висунути або сховати';
+   const cap=cylX(0.028,0.010,MC);cap.position.x=-0.005;const rod=cylX(0.009,1,MC);rod.visible=false;const hit=cylX(0.07,0.03,HIT);hit.position.x=-0.02;
+   const tm=mat(TC[i],0.95),tw=new THREE.Group();
+   [[-0.074,-0.066,-0.62],[-0.020,-0.012,-0.50]].forEach(q=>{const s=new THREE.Mesh(new THREE.BoxGeometry(q[1]-q[0],-q[2],0.19),tm);s.position.set((q[0]+q[1])/2,q[2]/2+0.01,0);tw.add(s);});
+   const top=new THREE.Mesh(new THREE.BoxGeometry(0.062,0.02,0.19),tm);top.position.set(-0.043,0.016,0);tw.add(top);tw.visible=false;
+   [cap,rod,hit].concat(tw.children).forEach(m=>{m.userData.nm=nm;m.userData.pin=p;m.castShadow=true;});g.add(cap,rod,hit,tw);Object.assign(p,{cap,rod,tw});PINS.push(p);});}
+ function pinSet(p,k){p.k=k;const L=0.075*k;p.cap.position.x=-0.005-L;p.rod.visible=k>0.02;p.rod.scale.y=Math.max(L,0.001);p.rod.position.x=-L/2;p.tw.visible=k>0.97;p.tw.position.x=-L+0.075;}
+ window.pinToggle=function(p,cx,cy){p.t=p.t?0:1;const t0=performance.now(),k0=p.k;
+  (function st(){const a=Math.min(1,(performance.now()-t0)/260),e=a*a*(3-2*a);pinSet(p,k0+(p.t-k0)*e);shadowDirty=true;req();if(a<1)requestAnimationFrame(st);})();
+  showTip(p.t?'Гачок висунуто — вішайте рушник, він сохне на теплій стіні':'Гачок сховано в плитку',cx,cy);};
+ VR.pins=PINS;
+
+ /* ---------- 7. мережі варіанта 3 ---------- */
+ /* 7.1 прибрано: вода, каналізація, живлення пральної в санвузлі; стояк унітаза підлогового; кран унітаза внизу */
+ vOffM(mepAll((o,b,l)=>l==='cw'&&inBox(b,13.28,13.53,-0.09,1.04,2.64,4.06)));flowOff('cw',P=>near(P[P.length-1],13.50,1.0,2.66));bomAdj(3,'Кран кульовий ½″ (виводи)',-1);
+ vOffM(mepAll((o,b,l)=>l==='sw'&&inBox(b,13.70,13.83,-0.32,0.53,2.62,2.70)));flowOff('sw',P=>near(P[0],13.80,0.50,2.66));
+ vOffM(mepAll((o,b,l)=>l==='pw'&&inBox(b,13.40,13.71,1.2,2.17,1.69,3.99)));bomAdj(9,'Розетка силова 16 А',-1);bomAdj(5,'Підрозетник Ø68',-1);bomAdj(5,'Розподільна коробка',-1);
+ vOffM(mepAll((o,b,l)=>l==='sw'&&inBox(b,13.67,13.79,-0.40,0.01,4.29,4.41)));flowOff('sw',P=>near(P[0],13.73,0.0,4.35));
+ vOffM(mepAll((o,b,l)=>l==='cw'&&inBox(b,13.44,13.50,0.27,0.34,4.63,4.69)));bomAdj(3,'Кран кульовий ½″ (виводи)',-1);
+ /* датчик протікання й підписи — за пральною в гардеробну */
+ vMove(mepAll((o,b,l)=>l==='sm'&&inBox(b,13.65,13.75,-0.01,0.06,3.25,3.35)),3.74-13.70,0,1.08-3.30);
+ vMove(tagAt('sm',13.7,0.45,3.35),3.74-13.7,0,1.15-3.35);vMove(tagAt('cw',13.5,1.2,2.66),3.62-13.5,0.05,0.52-2.66);vMove(tagAt('pw',13.45,1.55,2.65),3.75-13.45,0.45,0.62-2.65);
+ /* 7.2 каналізація (етап 2): окремий випуск Ø50 від пральної під плитою в ревізійний колодязь; новий випуск унітаза в коробі */
+ vMep(2,'sw',()=>{const i=0.022,y0=-0.26,y1=y0-i*0.19,y2=y1-i*9.32,y3=y2-i*5.80,y4=y3-i*0.31;
+  run('sw',PX.sw,0.025,[[3.88,0.60,0.41],[3.88,y0,0.41],[3.88,y1,0.60],[13.20,y2,0.60],[13.20,y3,6.40],[13.51,y4,6.40]]);
+  cy('sw',3.88,0.63,0.41,0.03,0.05,PX.sw,'y');cnt('Сифон для пральної машини, вбудований у стіну (сюди ж конденсат сушарки)');
+  cy('sw',13.20,y2-i*(4.91-0.60),4.91,0.04,0.38,PX.st,'z');cnt('Гільза крізь фундамент');cnt('Відвід Ø50 45°',4);
+  tag('sw','Пральна Ø50 (гардеробна)',3.88,0.95,0.55,'#8d7b68');tag('sw','Окремий випуск Ø50, ухил 2,2 % → колодязь',13.2,0.3,5.5,'#8d7b68');
+  run('sw',PX.sw,0.055,[[13.73,0.23,4.40],[13.73,0.23,4.47],[13.73,ySew(4.47),4.47]]);});
+ /* 7.3 вода (етап 3): пральна — від лінії мийки під підлогою; унітаз — вивід піднято в коробі інсталяції */
+ vMep(3,'cw',()=>{run('cw',PX.cw,0.01,[[14.16,yC,1.0],[3.62,yC,1.0],[3.62,yC,0.40],[3.62,0.95,0.40]]);valve('cw',3.62,0.95,0.40,PX.cw);cnt('Трійник PPR');
+  run('cw',PX.cw,0.01,[[13.47,0.30,4.66],[13.47,0.90,4.66]]);valve('cw',13.47,0.90,4.66,PX.cw);});
+ /* 7.4 опалення (етап 4): петля ТП у холі; тепла стіна в санвузлі; Р3 під холом опущено під петлю; 2 нові виходи колектора */
+ vOffM(mepAll((o,b,l)=>l==='ht'&&inBox(b,6.79,7.52,-0.16,0.0,0.44,4.01)));flowOff('ht',P=>near(P[0],7.40,yT,3.93)||near(P[0],7.50,yT,3.99));
+ vMep(4,'ht',()=>{const yX=-0.165,yW=-0.19;
+  run('ht',PX.hs,0.008,[[7.40,yT,3.93],[7.40,yT,2.62],[7.40,yS,2.62],[7.40,yS,0.55],[6.82,yS,0.55],[6.82,yS,0.47]]);
+  run('ht',PX.hr,0.008,[[7.50,yT,3.99],[7.50,-0.10,3.99],[7.50,-0.10,2.62],[7.50,yR,2.62],[7.50,yR,0.62],[7.30,yR,0.62],[7.30,yR,0.47]]);
+  const sn=[[13.08,0.85,2.40],[13.08,yX,2.40],[13.08,yX,2.30],[9.30,yX,2.30],[9.30,yX,3.60],[8.15,yX,3.60],[8.15,yS,3.60],[7.92,yS,3.60],[7.92,yS,3.32]];
+  for(let k=0;k<9;k++){const z=3.32+0.15*k,xe=k%2?7.80:4.45;sn.push([xe,yS,z]);if(k<8)sn.push([xe,yS,z+0.15]);}
+  run('ht',PX.hs,0.008,sn);
+  run('ht',PX.hr,0.008,[[4.45,yS,4.52],[4.38,yS,4.52],[4.38,yR,4.52],[4.38,yR,4.66],[8.10,yR,4.66],[8.10,yR,3.66],[8.21,yR,3.66],[8.21,yX,3.66],[9.36,yX,3.66],[9.36,yX,2.52],[13.14,yX,2.52],[13.14,yX,2.44],[13.14,0.70,2.44]]);
+  tag('ht','Тепла підлога: хол (плитка)',6.2,0.15,4.0,'#e03131');
+  const ws=[[12.56,0.85,2.40],[12.56,0.80,2.40],[12.56,0.80,2.33],[12.56,yW,2.33],[12.56,yW,4.31],[15.10,yW,4.31],[15.10,yW,4.60],[15.205,yW,4.60]];
+  for(let k=0;k<10;k++){const y=0.35+0.1*k,za=k%2?3.85:4.60,zb=k%2?4.60:3.85;ws.push([15.205,y,za]);ws.push([15.205,y,zb]);}
+  run('ht',PX.hs,0.008,ws);
+  run('ht',PX.hr,0.008,[[15.205,1.25,4.60],[15.205,1.25,4.66],[15.205,yW-0.025,4.66],[15.16,yW-0.025,4.66],[15.16,yW-0.025,4.25],[12.68,yW-0.025,4.25],[12.68,yW-0.025,2.37],[12.68,0.65,2.37],[12.68,0.65,2.44],[12.68,0.70,2.44]]);
+  tag('ht','Тепла стіна під плиткою (рушники)',15.0,1.75,4.25,'#e03131');
+  cnt('Колектор: додаткові виходи з витратомірами (хол, тепла стіна)',2);tag('ht','+ 2 виходи: ТП хол · тепла стіна',12.85,1.12,2.3,'#e03131');});
+ /* 7.5 електрика (етап 5): окрема лінія пральної й сушарки від ЩР; живлення витяжки гардеробної */
+ vMep(5,'pw',()=>{run('pw',PX.pw,0.007,[[13.7,2.14,1.7],[13.7,2.14,1.76],[4.20,2.14,1.76],[4.20,2.14,1.20],[3.75,2.14,1.20],[3.75,2.14,0.393],[3.75,1.85,0.393]],'Кабель ВВГнг-LS 3×2,5 (окрема лінія пральної й сушарки, ПЗВ 30 мА)');cnt('Підрозетник Ø68',2);});
+ vMep(5,'lt',()=>{run('lt',PX.lt,0.005,[[2.2,2.22,1.0],[3.93,2.22,1.0],[3.93,2.22,0.53],[3.93,2.20,0.53]]);});
+ /* 7.6 вентиляція (етап 6): витяжка Ø100 з датчиком вологості — гардеробна стає сухою пральнею */
+ vMep(6,'fl',()=>{bx('fl',3.80,4.06,2.08,2.20,0.40,0.66,PX.wh);cy('fl',3.93,2.14,0.53,0.05,0.04,PX.dk,'y');cnt('Вентилятор канальний Ø100 з датчиком вологості (гардеробна-пральня)');
+  run('fl',PX.duct,0.05,[[3.93,2.14,0.40],[3.93,2.14,-0.35]],'Повітровід Ø100');bx('fl',3.87,3.99,2.08,2.2,-0.40,-0.35,PX.st);cnt('Решітка фасадна зі зворотним клапаном');
+  tag('fl','Витяжка Ø100 + датчик вологості',3.93,2.55,-0.5,'#868e96');});
+ /* 7.7 чистовий монтаж (етап 9): дві розетки 16 А IP44 над колоною */
+ vMep(9,'pw',()=>{plate('pw','pz',0.38,3.66,1.85,PX.pw,0.095);plate('pw','pz',0.38,3.84,1.85,PX.pw,0.095);cnt('Розетка силова 16 А',2);});
+ /* відомість варіанта: додане мінус прибране */
+ const add=bomDiff(B00,BOM);bomRestore(B00);
+ Object.keys(P3.bomOff).forEach(s=>Object.keys(P3.bomOff[s]).forEach(k=>{const x=P3.bomOff[s][k],d=(add[s]||(add[s]={}))[k]||(add[s][k]={L:0,n:0,b:0});d.L+=x.L;d.n+=x.n;d.b+=x.b;}));
+ P3.bom=add;}
+
 VC=null;
 function vApply(v,sign){const P=VR.P[v];if(!P)return;const on=sign>0;P.on.forEach(o=>o.visible=on);P.off.forEach(o=>o.visible=!on);
- P.mv.forEach(m=>{if(on)m.o.position.add(m.d);else m.o.position.sub(m.d);m.o.updateMatrixWorld(true);});if(VR.fls[v])VR.fls[v].intensity=on?1.6:0;}
+ P.mv.forEach(m=>{if(on)m.o.position.add(m.d);else m.o.position.sub(m.d);m.o.updateMatrixWorld(true);});
+ (P.dims||[]).forEach(D=>{if(on){D.thr0=D.thr;D.thr=-1;}else D.thr=D.thr0;});(P.dn||[]).forEach(D=>D.thr=on?D.thr0:-1);
+ if(P.bom)Object.keys(P.bom).forEach(s=>Object.keys(P.bom[s]).forEach(k=>{const B0=BOM[s]||(BOM[s]={}),e=B0[k]||(B0[k]={L:0,n:0,b:0}),x=P.bom[s][k];
+  e.L+=sign*x.L;e.n+=sign*x.n;e.b+=sign*x.b;if(Math.abs(e.L)<1e-6&&Math.abs(e.n)<1e-6&&Math.abs(e.b)<1e-6)delete B0[k];}));
+ if(v===3&&!on&&VR.pins)VR.pins.forEach(p=>{p.t=0;p.k=0;p.cap.position.x=-0.005;p.rod.visible=false;p.tw.visible=false;});if(VR.fls[v])VR.fls[v].intensity=on?1.6:0;}
 const VIEWS={2:{tg:[11.0,0.9,2.9],th:-1.25,ph:0.95,rd:6.5},3:{tg:[9.2,0.9,2.7],th:1.25,ph:0.95,rd:6.5}};
 function setVariant(v,fly){if(v===VR.v)return;vApply(VR.v,-1);VR.v=v;vApply(v,1);
  VB.forEach((b,i)=>b.classList.toggle('on',i+1===v));
  try{history.replaceState(null,'',v>1?'#v'+v:location.pathname+location.search);}catch(e){}
- shadowDirty=true;if(fly&&v>1&&!WK.on)setView(VIEWS[v]);req();}
+ shadowDirty=true;if(fly&&v>1&&!WK.on)setView(VIEWS[v]);if(typeof drawCard==='function')try{drawCard();}catch(e){}req();}
 const VB=['Варіант 1','Варіант 2: камін','Варіант 3: камін-студія'].map((t,i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='on';b.onclick=()=>setVariant(i+1,true);return b;});
 document.getElementById('bot').prepend(...VB);
 const hv=()=>({'#v2':2,'#v3':3})[location.hash]||1;
 if(hv()>1)setVariant(hv(),false);
 addEventListener('hashchange',()=>setVariant(hv(),true));
 setInterval(()=>{if(VR.v>1&&(WK.on||SCN!=='day')){const L=VR.fls[VR.v];L.intensity=1.3+Math.random()*0.6;VR.flames.forEach(c=>{if(c.visible)c.scale.y=0.8+Math.random()*0.45;});req();}},140);
+
+/* натискання на кнопки-гачки теплої стіни (варіант 3) */
+{const id0=identify;identify=function(cx,cy){const hs=pick(cx,cy);if(hs.length&&hs[0].object.userData.pin){pinToggle(hs[0].object.userData.pin,cx,cy);return;}return id0(cx,cy);};}
+/* розрахунок тепла у варіанті 3: петля ТП у холі, тепла стіна в санвузлі */
+{const hc0=heatCalc;heatCalc=function(){const R=hc0();if(VR.v===3){const h=R.find(r=>r.n==='Хол'),b=R.find(r=>r.n==='Санвузол');
+ if(h){const w=4.7*95;h.src+=w;h.srcT=(h.srcT==='—'?'':h.srcT+' + ')+'ТП '+Math.round(w)+' (крок 150)';h.note='петля теплої підлоги під плиткою';}
+ if(b){const w=70;b.src+=w;b.srcT+=' + тепла стіна '+w;}}return R;};}
+{const ha0=heatAdvice;heatAdvice=function(r){if(VR.v===3&&r.n==='Санвузол'){const d=Math.round(r.Q-r.src);
+ return 'Не вистачає ≈ '+d+' Вт: розширити теплу стіну на всю східну стіну до 2 м і під вікно (≈ +200 Вт) та покласти петлю ТП під підвісним унітазом, або додати електромат під плитку як догрів.';}return ha0(r);};}
 
 window.__dbg={VR:VR,setVariant:setVariant,ROOF:ROOF,TER:TER,setRoof:setRoof,setStage:setStage,setScene:setScene,walkSet:walkSet,drill:drill,drillReset:drillReset,setTime:setTime,setFlow:setFlow,heatCalc:heatCalc,toggleRoom:toggleRoom,WK:WK,DOORS:DOORS,identify:identify,blocked:blocked,setDoor:setDoor,SG:SG,FU:FU,WL:WL,LAY:LAY,STAGES:STAGES,BOM:BOM,BL:BL,setView:setView,req:req,DIMS:DIMS,R:R,get cam(){return cam;}};
 })();
