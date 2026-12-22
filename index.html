@@ -40,10 +40,11 @@ button.on{background:#1d1f1e;color:#fff;border-color:#1d1f1e}
 #card .hcf{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#card .hcf label{display:flex;flex-direction:column;font-size:12px;gap:3px;flex:1;min-width:140px}
 #card select{font-size:13px;padding:4px}#card .lr{margin:10px 0 4px;display:flex;justify-content:space-between}
 #card input[type=range]{width:100%}#card .seg.wrap{flex-wrap:wrap}#card .seg.wrap button{flex:1 1 30%}
+#card input[type=number]{font-size:14px;padding:4px 6px;border:1px solid #ccc;border-radius:5px;width:100%;box-sizing:border-box}#card input.pr{width:84px;text-align:right}
 #card .cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}#card .cols label{display:flex;align-items:center;gap:6px;font-size:12.5px}
 #card input[type=color]{width:30px;height:22px;padding:0;border:1px solid #ccc;border-radius:4px}#card .ck{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}
 #wk button.on{background:#12b886;color:#fff;border-color:#12b886}
-#wTime{position:absolute;right:10px;top:calc(112px + env(safe-area-inset-top));width:176px;background:rgba(255,255,255,.92);border-radius:8px;padding:4px 8px;pointer-events:auto;font-size:12.5px;font-weight:600}
+#wTime{position:absolute;right:10px;top:calc(143px + env(safe-area-inset-top));width:176px;background:rgba(255,255,255,.92);border-radius:8px;padding:4px 8px;pointer-events:auto;font-size:12.5px;font-weight:600}
 #wTime input{width:100%}
 #noti{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-140%);width:min(380px,92%);background:rgba(250,250,250,.97);backdrop-filter:blur(8px);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:10px 14px;z-index:10;transition:transform .35s;font-size:13px;line-height:1.35}
 #noti.on{transform:translate(-50%,0)}#noti .nh{font-size:11.5px;color:#666;display:flex;align-items:center;gap:6px;margin-bottom:3px}#noti .nh span{width:14px;height:14px;border-radius:4px;display:inline-block}
@@ -51,15 +52,16 @@ button.on{background:#1d1f1e;color:#fff;border-color:#1d1f1e}
 #wk{position:fixed;inset:0;pointer-events:none;z-index:7;display:none}
 #wk .wb{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 210px);pointer-events:auto}
 #wk .wb button{padding:8px 11px;font-size:13px}
-#wMap{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));width:176px;height:71px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:auto;cursor:pointer}
-#wRoom{position:absolute;right:10px;top:calc(86px + env(safe-area-inset-top));background:rgba(255,255,255,.92);border-radius:6px;padding:3px 8px;font-size:12.5px;font-weight:600}
+#wMap{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));width:176px;height:102px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:auto;cursor:pointer}
+#wRoom{position:absolute;right:10px;top:calc(117px + env(safe-area-inset-top));background:rgba(255,255,255,.92);border-radius:6px;padding:3px 8px;font-size:12.5px;font-weight:600}
 #wHelp{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(20,22,24,.72);color:#fff;padding:7px 12px;border-radius:9px;font-size:12.5px;max-width:min(640px,60%);text-align:center;transition:opacity .6s}
 #joy{position:absolute;left:22px;bottom:calc(26px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 18px rgba(0,0,0,.22);pointer-events:auto;touch-action:none}
 #joyK{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #mtip{position:fixed;z-index:9;pointer-events:none;background:rgba(20,22,24,.9);color:#fff;padding:7px 11px;border-radius:9px;font-size:13px;max-width:260px;line-height:1.35;opacity:0;transition:opacity .2s}
 #mtip span{color:#c3c9cd;font-size:12px}
-@media (max-width:700px){#wTime{top:calc(10px + env(safe-area-inset-top));right:auto;left:10px;width:calc(100% - 210px)}#wk .wb{max-width:100%;top:calc(118px + env(safe-area-inset-top))}#wHelp{bottom:auto;top:calc(230px + env(safe-area-inset-top));max-width:92%;font-size:12px}}
-@media (max-width:700px){body #hint{bottom:calc(118px + env(safe-area-inset-bottom))}#pnl .tk{width:19px;height:19px;font-size:9.5px}}
+@media (max-width:700px){#wTime{top:calc(10px + env(safe-area-inset-top));right:auto;left:10px;width:calc(100% - 210px)}#wk .wb{max-width:100%;top:calc(150px + env(safe-area-inset-top))}#wHelp{bottom:auto;top:calc(276px + env(safe-area-inset-top));max-width:92%;font-size:12px}}
+#card .seg.wrap.two button{flex:1 1 44%}
+@media (max-width:700px){#bot{gap:5px}#bot button{padding:7px 9px;font-size:12.5px}body #hint{bottom:calc(172px + env(safe-area-inset-bottom))}#pnl .tk{width:19px;height:19px;font-size:9.5px}}
 #hint{top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom))}
 #hint{position:fixed;left:0;right:0;top:calc(52px + env(safe-area-inset-top));text-align:center;font-size:12px;color:#3b3f3d;pointer-events:none;transition:opacity .6s;padding:0 12px}
 </style></head><body>
@@ -67,10 +69,10 @@ button.on{background:#1d1f1e;color:#fff;border-color:#1d1f1e}
 <div class="bar" id="top"></div>
 <div id="pnl"><div class="sh"><button class="ar" id="sPrev">‹</button><div class="tl"><div id="tks"></div></div><button class="ar" id="sNext">›</button></div>
 <div id="stT"></div><div id="stS"></div>
-<div class="tabs"><button data-t="work">Роботи</button><button data-t="mat">Матеріали</button><button data-t="lay">Шари</button><button data-t="heat">Тепло</button><button data-t="look">Вигляд</button><button id="bMin">▴</button></div>
+<div class="tabs"><button data-t="work">Роботи</button><button data-t="mat">Матеріали</button><button data-t="lay">Шари</button><button data-t="heat">Тепло</button><button data-t="data">Дані</button><button data-t="look">Вигляд</button><button id="bMin">▴</button></div>
 <div id="card"></div></div>
 <div id="wk"><div class="wb"><button id="wExit">✕ Вийти</button><button id="wLight">Світло: День</button><button id="wFlow">Потоки</button><button id="wDrill">Аварія: протікання</button><button id="wClean">Вигляд: готовий дім</button><button id="wHome">До входу</button></div>
-<canvas id="wMap" width="352" height="142"></canvas><div id="wRoom"></div><div id="wTime"><span class="tLab">13:00</span><input type="range" class="tR" min="0" max="24" step="0.25" value="13"></div>
+<canvas id="wMap" width="352" height="204"></canvas><div id="wRoom"></div><div id="wTime"><span class="tLab">13:00</span><input type="range" class="tR" min="0" max="24" step="0.25" value="13"></div>
 <div id="wHelp">Йти — джойстик або W A S D / стрілки (Shift — швидше) · озирнутися — тягнути екран · подвійний дотик — підійти туди · карта — перенестися в кімнату · двері відчиняються самі · Esc — вийти</div>
 <div id="joy"><div id="joyK"></div></div></div>
 <div id="hint">Один палець — обертати · два пальці — масштаб і зсув · подвійний дотик — наблизити місце. Розміри в мм з'являються при наближенні. Дотик — що це за об’єкт.</div>
@@ -1062,7 +1064,7 @@ function drawCard(){const C=document.getElementById('card'),st=STAGES[CUR];let h
   '<label><input type="checkbox" id="cLab"'+(labOn?' checked':'')+'> Підписи</label>'+
   '<label>Меблі: <select id="sFu"><option value="0">тверді</option><option value="1">привид</option><option value="2">сховані</option></select></label>'+
   '<div class="seg"><button id="bAll1">Усі шари</button><button id="bAll0">Зняти всі</button></div></div>';}
- if(tab==='heat')h=heatHTML();if(tab==='look')h=lookHTML();
+ if(tab==='heat')h=heatHTML();if(tab==='data')h=dataHTML();if(tab==='look')h=lookHTML();
  C.innerHTML=h;bindExtra(C);
  C.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>setScene(b.dataset.sc));
  C.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{bomAll=b.dataset.b==='1';drawCard();});
@@ -1080,7 +1082,7 @@ function startMep(){
  document.getElementById('sPrev').onclick=()=>setStage(CUR-1);document.getElementById('sNext').onclick=()=>setStage(CUR+1);
  PN.querySelectorAll('.tabs button[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;PN.classList.remove('min');drawHead();drawCard();});
  document.getElementById('bMin').onclick=()=>{PN.classList.toggle('min');document.getElementById('bMin').textContent=PN.classList.contains('min')?'▾':'▴';};
- addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||WK.on)return;if(e.key==='ArrowRight')setStage(CUR+1);if(e.key==='ArrowLeft')setStage(CUR-1);});
+ addEventListener('keydown',e=>{if(/^(SELECT|INPUT)$/.test(e.target.tagName)||WK.on)return;if(e.key==='ArrowRight')setStage(CUR+1);if(e.key==='ArrowLeft')setStage(CUR-1);});
  if(innerWidth<700){PN.classList.add('min');document.getElementById('bMin').textContent='▾';}
  setStage(NST,false);}
 
@@ -1386,11 +1388,11 @@ const ROOF=new THREE.Group(),TER=new THREE.Group();S.add(ROOF);S.add(TER);XTRA.p
 const RF={t:Math.tan(30*Math.PI/180),y0:2.95,zr:2.55,th:0.25,xa:-0.4,xb:16.0,zn:-0.35,zs:5.7,cx1:3.9,cx2:12.5,cz:8.4,ct:Math.tan(5*Math.PI/180)};
 function rnm(o,n){o.userData.nm=n;o.traverse&&o.traverse(c=>{if(c.isMesh&&!c.userData.nm)c.userData.nm=n;});return o;}
 /* металочерепиця: фальцеві хвилі вздовж схилу */
-function tileTex(){const c=document.createElement('canvas');c.width=64;c.height=256;const g=c.getContext('2d');
+function roofTex(){const c=document.createElement('canvas');c.width=64;c.height=256;const g=c.getContext('2d');
  g.fillStyle='#41464d';g.fillRect(0,0,64,256);const gr=g.createLinearGradient(0,0,64,0);gr.addColorStop(0,'rgba(255,255,255,0.10)');gr.addColorStop(0.5,'rgba(0,0,0,0.12)');gr.addColorStop(1,'rgba(255,255,255,0.10)');
  g.fillStyle=gr;g.fillRect(0,0,64,256);g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(0,0,64,6);g.fillStyle='rgba(255,255,255,0.08)';g.fillRect(0,6,64,3);
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
-const TT=tileTex();
+const TT=roofTex();
 const MRT=new THREE.MeshStandardMaterial({map:TT,roughness:0.5,metalness:0.35});
 const MFAS=mat('#3a3f46',0.6),MSOF=mat('#b08a62',0.7),MGUT=mat('#2f3338',0.4),MPOST=mat('#a27a52',0.65),MDECK=mat('#8f6b4a',0.8),MDECK2=mat('#9c7754',0.8),MDKS=mat('#5d4632',0.9);
 /* похила плита: від (z1,y1) до (z2,y2) по верху, товщина th униз по нормалі */
@@ -1439,10 +1441,10 @@ const yRoof=z=>RF.y0+(RF.zr-Math.abs(z-RF.zr))*RF.t;
  rnm(B(5.2,7.2,-0.215,-0.13,z2+0.025,z2+0.36,MDECK,TER),'Сходинка');
  /* меблі тераси під навісом */
  const T=rnm(new THREE.Group(),'Меблі тераси');TER.add(T);
- B(9.6,11.2,0.71,0.75,6.4,7.3,MDECK2,T);[[9.7,6.5],[11.1,6.5],[9.7,7.2],[11.1,7.2]].forEach(p=>B(p[0]-0.03,p[0]+0.03,top,0.71,p[1]-0.03,p[1]+0.03,MGUT,T));
- [[9.6,11.2,6.0,6.3],[9.6,11.2,7.4,7.7]].forEach(q=>{B(q[0],q[1],0.42,0.46,q[2],q[3],MDECK2,T);B(q[0]+0.05,q[0]+0.1,top,0.42,q[2]+0.05,q[3]-0.05,MGUT,T);B(q[1]-0.1,q[1]-0.05,top,0.42,q[2]+0.05,q[3]-0.05,MGUT,T);});
+ B(9.6,11.2,0.71,0.75,6.15,7.05,MDECK2,T);[[9.7,6.25],[11.1,6.25],[9.7,6.95],[11.1,6.95]].forEach(p=>B(p[0]-0.03,p[0]+0.03,top,0.71,p[1]-0.03,p[1]+0.03,MGUT,T));
+ [[9.6,11.2,5.75,6.05],[9.6,11.2,7.15,7.45]].forEach(q=>{B(q[0],q[1],0.42,0.46,q[2],q[3],MDECK2,T);B(q[0]+0.05,q[0]+0.1,top,0.42,q[2]+0.05,q[3]-0.05,MGUT,T);B(q[1]-0.1,q[1]-0.05,top,0.42,q[2]+0.05,q[3]-0.05,MGUT,T);});
  [[1.2,6.2],[2.6,6.2]].forEach(p=>{B(p[0]-0.33,p[0]+0.33,0.18,0.3,p[1],p[1]+1.9,mat('#d9d3c7',0.9),T);B(p[0]-0.33,p[0]+0.33,0.3,0.75,p[1],p[1]+0.12,mat('#d9d3c7',0.9),T);});
- [[4.1,5.35],[12.2,5.35]].forEach(p=>{B(p[0]-0.2,p[0]+0.2,top,0.45,p[1]-0.2,p[1]+0.2,mat('#6b6b6b',0.8),T);const s=new THREE.Mesh(new THREE.SphereGeometry(0.32,12,10),mat('#4f7a45',0.9));s.position.set(p[0],0.72,p[1]);s.castShadow=true;T.add(s);});
+ [[4.85,5.35],[12.2,5.35]].forEach(p=>{B(p[0]-0.2,p[0]+0.2,top,0.45,p[1]-0.2,p[1]+0.2,mat('#6b6b6b',0.8),T);const s=new THREE.Mesh(new THREE.SphereGeometry(0.32,12,10),mat('#4f7a45',0.9));s.position.set(p[0],0.72,p[1]);s.castShadow=true;T.add(s);});
  T.traverse(c=>{if(c.isMesh)c.userData.nm='Меблі тераси';});}
 /* фанова труба: вихід ≥ 0,5 м над покрівлею */
 /* керування */
@@ -1757,7 +1759,7 @@ function setVariant(v,fly){if(v===VR.v)return;vApply(VR.v,-1);VR.v=v;vApply(v,1)
  shadowDirty=true;if(fly&&v>1&&!WK.on)setView(VIEWS[v]);if(typeof drawCard==='function')try{drawCard();}catch(e){}req();}
 const VB=['Варіант 1','Варіант 2: камін','Варіант 3: камін-студія'].map((t,i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='on';b.onclick=()=>setVariant(i+1,true);return b;});
 document.getElementById('bot').prepend(...VB);
-const hv=()=>({'#v2':2,'#v3':3})[location.hash]||1;
+const HASH0=location.hash;const hv=()=>+((location.hash.match(/^#v([123])/)||[])[1]||1);
 if(hv()>1)setVariant(hv(),false);
 addEventListener('hashchange',()=>setVariant(hv(),true));
 setInterval(()=>{if(VR.v>1&&(WK.on||SCN!=='day')){const L=VR.fls[VR.v];L.intensity=1.3+Math.random()*0.6;VR.flames.forEach(c=>{if(c.visible)c.scale.y=0.8+Math.random()*0.45;});req();}},140);
@@ -1771,6 +1773,173 @@ setInterval(()=>{if(VR.v>1&&(WK.on||SCN!=='day')){const L=VR.fls[VR.v];L.intensi
 {const ha0=heatAdvice;heatAdvice=function(r){if(VR.v===3&&r.n==='Санвузол'){const d=Math.round(r.Q-r.src);
  return 'Не вистачає ≈ '+d+' Вт: розширити теплу стіну на всю східну стіну до 2 м і під вікно (≈ +200 Вт) та покласти петлю ТП під підвісним унітазом, або додати електромат під плитку як догрів.';}return ha0(r);};}
 
-window.__dbg={VR:VR,setVariant:setVariant,ROOF:ROOF,TER:TER,setRoof:setRoof,setStage:setStage,setScene:setScene,walkSet:walkSet,drill:drill,drillReset:drillReset,setTime:setTime,setFlow:setFlow,heatCalc:heatCalc,toggleRoom:toggleRoom,WK:WK,DOORS:DOORS,identify:identify,blocked:blocked,setDoor:setDoor,SG:SG,FU:FU,WL:WL,LAY:LAY,STAGES:STAGES,BOM:BOM,BL:BL,setView:setView,req:req,DIMS:DIMS,R:R,get cam(){return cam;}};
+/* ================== ДРОВ'ЯНІ ПЕРЕГОРОДКИ, ДАНІ, РУЛЕТКА, ФОТО, ПОСИЛАННЯ НА ВИД ================== */
+const TBOX=[]; /* перешкоди тераси для прогулянки: x1,x2,z1,z2 */
+const RACKS=[];
+{const LL=0.33,DK=-0.04;let sd=77;const rn=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646;};
+ const endTex=(split,h)=>{const c=canvas(128,128),x=c.getContext('2d');x.fillStyle=split?'#d9b98c':'#6b513a';x.fillRect(0,0,128,128);
+  const cx=split?18:64+(rn()-0.5)*8,cy=split?20:64+(rn()-0.5)*8;
+  if(!split){x.fillStyle=h;x.beginPath();x.arc(64,64,57,0,7);x.fill();}
+  x.save();if(!split){x.beginPath();x.arc(64,64,57,0,7);x.clip();}
+  for(let r=split?10:4;r<(split?170:62);r+=split?6:4.5){x.strokeStyle='rgba(120,78,40,'+(0.2+rn()*0.28)+')';x.lineWidth=1+rn()*1.3;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();}
+  if(!split){x.fillStyle='rgba(126,80,44,0.35)';x.beginPath();x.arc(cx,cy,20,0,7);x.fill();}
+  x.strokeStyle='rgba(58,36,20,0.7)';for(let i=0;i<4;i++){const a=rn()*6.28,l=20+rn()*30;x.lineWidth=1.2+rn()*1.4;x.beginPath();x.moveTo(split?64:cx,split?64:cy);x.lineTo((split?64:cx)+Math.cos(a)*l,(split?64:cy)+Math.sin(a)*l);x.stroke();}
+  x.restore();return texOf(c);};
+ const bark=(()=>{const c=canvas(128,128),x=c.getContext('2d');x.fillStyle='#7a604a';x.fillRect(0,0,128,128);for(let i=0;i<150;i++){x.strokeStyle=rn()<0.5?'rgba(45,30,20,0.35)':'rgba(190,165,135,0.22)';x.lineWidth=1+rn()*2.4;const u=rn()*128,v=rn()*128;x.beginPath();x.moveTo(u,v);x.lineTo(u+(rn()-0.5)*8,v+12+rn()*26);x.stroke();}return texOf(c);})();
+ const LM=t=>new THREE.MeshStandardMaterial({map:t,roughness:0.95}),mb=LM(bark);
+ const e1=LM(endTex(false,'#d6b182')),e2=LM(endTex(true));
+ const gR=new THREE.CylinderGeometry(1,1,1,11),gS=new THREE.CylinderGeometry(1.1,1.1,1,5);
+ const MFR=mat('#25282b',0.45,0.5),MCORE=mat('#2a1e15',1),MCAPW=mat('#a27a52',0.6);
+ /* укладання: кожне поліно лягає в найнижче вільне місце */
+ const pack=(W,Ht)=>{const RC=[0.082,0.068,0.055,0.042],C=[],cand=RC.map(R0=>[[R0,R0]]);
+  const free=(x,y,r)=>x>=r-1e-6&&x<=W-r+1e-6&&y>=r-1e-6&&!C.some(c=>(c[0]-x)**2+(c[1]-y)**2<(c[2]+r-0.0008)**2);
+  for(let g=0;g<1500;g++){let k=rn();k=k<0.24?0:k<0.62?1:k<0.9?2:3;let put=null;
+   for(let q=k;q<4&&!put;q++){cand[q]=cand[q].filter(p=>free(p[0],p[1],RC[q]));let b=null;cand[q].forEach(p=>{if(p[1]+RC[q]<=Ht&&(!b||p[1]<b[1]))b=p;});if(b)put=[b[0],b[1],RC[q]];}
+   if(!put)break;C.push(put);
+   RC.forEach((r,q)=>{const D=put[2]+r;let h=D*D-(put[1]-r)**2;if(h>0){h=Math.sqrt(h);cand[q].push([put[0]+h,r],[put[0]-h,r]);}
+    [r,W-r].forEach(x=>{const v=D*D-(put[0]-x)**2;if(v>0)cand[q].push([x,put[1]+Math.sqrt(v)]);});
+    C.forEach(c=>{if(c===put)return;const dx=c[0]-put[0],dy=c[1]-put[1],d=Math.hypot(dx,dy),E=c[2]+r;if(d>=D+E||d<1e-6)return;
+     const a=(D*D-E*E+d*d)/(2*d),m=D*D-a*a;if(m<0)return;const s=Math.sqrt(m),px=put[0]+dx*a/d,py=put[1]+dy*a/d;cand[q].push([px-dy*s/d,py+dx*s/d],[px+dy*s/d,py-dx*s/d]);});});}
+  return C;};
+ /* ax: вздовж якої осі йде перегородка; c — центр поперек; a…b — довжина; h — верх дров від настилу */
+ const rack=(name,ax,c,a,b,h,bar)=>{const G=new THREE.Group();TER.add(G);const hw=LL/2,y0=DK+0.12,W=b-a-0.1,Ht=h-0.12;
+  const bx=(u1,u2,y1,y2,v1,v2,m)=>ax==='z'?B(v1,v2,y1,y2,u1,u2,m,G):B(u1,u2,y1,y2,v1,v2,m,G);
+  const n=W>2.3?3:2;for(let i=0;i<n;i++){const u=a+0.02+(b-a-0.04)*i/(n-1);if(i===0||i===n-1)[-1,1].forEach(s=>bx(u-0.02,u+0.02,DK,DK+h+0.03,c+s*(hw-0.03)-0.02,c+s*(hw-0.03)+0.02,MFR));else [-1,1].forEach(s=>bx(u-0.02,u+0.02,DK,y0-0.04,c+s*(hw-0.03)-0.02,c+s*(hw-0.03)+0.02,MFR));}
+  [-1,1].forEach(s=>bx(a,b,y0-0.04,y0,c+s*(hw-0.07)-0.02,c+s*(hw-0.07)+0.02,MFR));
+  bx(a+0.16,b-0.16,y0,DK+h-0.12,c-0.07,c+0.07,MCORE);
+  if(bar){bx(a-0.02,b+0.04,DK+h+0.03,DK+h+0.07,c-0.24,c+0.21,MCAPW);}
+  else{bx(a-0.03,b+0.03,DK+h+0.03,DK+h+0.06,c-hw-0.04,c+hw+0.04,MCAPW);}
+  const C=pack(W,Ht),qa=new THREE.Quaternion().setFromAxisAngle(ax==='z'?V(0,0,1):V(1,0,0),Math.PI/2),qs=new THREE.Quaternion(),mx=new THREE.Matrix4(),col=new THREE.Color();
+  const kinds=[[],[]];C.forEach(p=>kinds[p[2]>0.06&&rn()<0.45||rn()<0.25?1:0].push(p));
+  kinds.forEach((L,k)=>{const im=new THREE.InstancedMesh(k?gS:gR,k?[mb,e2,e2]:[mb,e1,e1],L.length);
+   L.forEach((p,i)=>{const u=a+0.05+p[0],y=y0+p[1],o=(rn()-0.5)*0.022;qs.setFromAxisAngle(V(0,1,0),rn()*6.283);
+    mx.compose(ax==='z'?V(c+o,y,u):V(u,y,c+o),qa.clone().multiply(qs),V(p[2]*0.99,LL-0.02,p[2]*0.99));im.setMatrixAt(i,mx);
+    const t=0.72+rn()*0.36;im.setColorAt(i,col.setRGB(t,t*(0.93+rn()*0.07),t*(0.84+rn()*0.12)));});
+   im.castShadow=im.receiveShadow=true;im.frustumCulled=false;G.add(im);});
+  const solid=C.reduce((s,p)=>s+Math.PI*p[2]*p[2]*LL,0),st=W*Ht*LL,R0={name,L:b-a,h:h+0.07,n:C.length,solid,st};RACKS.push(R0);
+  rnm(G,name+': стелаж '+Math.round((b-a)*1000)+'×'+Math.round((h+0.07)*1000)+' мм, глибина 330 · '+C.length+' полін · '+st.toFixed(2).replace('.',',')+' складометра');
+  TBOX.push(ax==='z'?[c-hw,c+hw,a,b]:[a,b,c-hw,c+hw]);return G;};
+ rack('Дров’яна перегородка: лежаки / вхід','z',4.085,6.05,8.15,1.86);
+ rack('Дров’яна перегородка: вхід / їдальня','z',8.195,6.05,8.15,1.86);
+ rack('Дров’яна перегородка: східний край тераси','z',12.265,5.80,8.15,1.86);
+ rack('Дров’яна стійка-бар до двору','x',8.225,8.40,11.15,0.98,true);
+ TBOX.push([9.6,11.2,6.15,7.05],[9.6,11.2,5.75,6.05],[9.6,11.2,7.15,7.45],[0.87,1.53,6.2,8.1],[2.27,2.93,6.2,8.1],[4.65,5.05,5.15,5.55],[12.0,12.4,5.15,5.55],[3.93,4.07,8.18,8.32],[8.13,8.27,8.18,8.32],[12.33,12.47,8.18,8.32]);}
+
+/* прогулянка: перегородки, меблі й стовпи тераси — тверді */
+{const b0=blocked;blocked=function(px,pz,dx,dz,dist){if(b0(px,pz,dx,dz,dist))return true;const L=Math.hypot(dx,dz);if(L<1e-6)return false;
+ const e=0.2,nx=px+dx/L*dist,nz=pz+dz/L*dist,ins=(b,x,z)=>x>b[0]-e&&x<b[1]+e&&z>b[2]-e&&z<b[3]+e;return TBOX.some(b=>ins(b,nx,nz)&&!ins(b,px,pz));};
+ const d0=drawMini;drawMini=function(){d0();if(!WK.on)return;const q=MM.getContext('2d'),X=x=>(x-MX0)*MS,Z=z=>(z-MZ0)*MS;
+  q.save();q.globalCompositeOperation='multiply';q.fillStyle='#e4d2bd';q.fillRect(X(0),Z(5.1),12.5*MS,3.3*MS);q.restore();
+  TBOX.forEach((b,i)=>{q.fillStyle=i<4?'#8a5a34':'#b7aea2';q.fillRect(X(b[0]),Z(b[2]),(b[1]-b[0])*MS,(b[3]-b[2])*MS);});};
+ const r0=roomAt;roomAt=function(x,z){return x>0&&x<12.5&&z>=5.1&&z<8.45?(x<4.1?'Тераса: лежаки':x<8.2?'Тераса: вхід':'Тераса: їдальня'):r0(x,z);};}
+
+/* ================== ЯКІСТЬ: ВІДБИТТЯ НЕБА, СВІТЛО ТЕРАСИ ================== */
+const ENVM=[];
+{const es=new THREE.Scene(),c=canvas(64,256),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
+ [[0,'#8fb2d6'],[0.36,'#cfdfeb'],[0.49,'#f7f3ea'],[0.51,'#b9ad9b'],[1,'#7d6f5e']].forEach(q=>g.addColorStop(q[0],q[1]));x.fillStyle=g;x.fillRect(0,0,64,256);
+ es.add(new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.MeshBasicMaterial({map:texOf(c),side:THREE.BackSide})));
+ [[8,4,-9,0xffffff],[-10,3,6,0xfff4e2],[3,5,11,0xffffff]].forEach(p=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(4,5),new THREE.MeshBasicMaterial({color:new THREE.Color(p[3]).multiplyScalar(2.2),side:THREE.DoubleSide}));w.position.set(p[0],p[1],p[2]);w.lookAt(0,1,0);es.add(w);});
+ const pm=new THREE.PMREMGenerator(R),rt=pm.fromScene(es,0.02);pm.dispose();
+ M.mir.metalness=0.92;M.mir.roughness=0.04;M.chrome.metalness=0.9;M.chrome.roughness=0.16;M.steel.metalness=0.75;M.steel.roughness=0.3;
+ const seen=new Set();S.traverse(o=>{if(!o.isMesh)return;[].concat(o.userData.om||o.material).forEach(m=>{if(!m||seen.has(m)||!m.isMeshStandardMaterial||(m.metalness<0.3&&m.roughness>0.36))return;seen.add(m);
+  m.envMap=rt.texture;m.userData.ei=m.metalness>=0.7?1:m.metalness>=0.3?0.55:0.3;m.needsUpdate=true;ENVM.push(m);});});}
+const TLAMP=new THREE.PointLight(0xffc98a,0,9,1.6);TLAMP.position.set(8.2,2.25,6.6);TLAMP.visible=false;S.add(TLAMP);
+{const a0=applyLight;applyLight=function(){a0();const on=SCN!=='day'&&SCN!=='off';TLAMP.visible=SCN!=='day';TLAMP.intensity=on?(SCN==='eve'?1.1:0.45):0;
+  const k=Math.max(on?0.22:0.05,DAYK);ENVM.forEach(m=>m.envMapIntensity=m.userData.ei*k);};}
+Object.assign(sun.shadow.camera,{left:-12.5,right:12.5,top:10.5,bottom:-10.5});sun.shadow.camera.updateProjectionMatrix();
+if(innerWidth>900&&R.capabilities.maxTextureSize>=8192){sun.shadow.mapSize.set(4096,4096);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
+
+/* ================== РУЛЕТКА ================== */
+const RUL={on:false,p:null,g:new THREE.Group()};S.add(RUL.g);
+const MRUP=new THREE.MeshBasicMaterial({color:0xe8590c,depthTest:false,transparent:true,toneMapped:false});
+function rulText(t){const c=canvas(512,96),x=c.getContext('2d');x.font='700 46px "Segoe UI",Roboto,Arial,sans-serif';const w=Math.min(508,x.measureText(t).width+44);
+ x.fillStyle='#e8590c';x.beginPath();const l=(512-w)/2;x.moveTo(l+18,6);x.arcTo(l+w,6,l+w,90,18);x.arcTo(l+w,90,l,90,18);x.arcTo(l,90,l,6,18);x.arcTo(l,6,l+w,6,18);x.fill();
+ x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(t,256,50);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:texOf(c),depthTest:false,transparent:true,sizeAttenuation:false,toneMapped:false}));const k=innerHeight>innerWidth?0.3:0.24;s.scale.set(k,k*96/512,1);s.renderOrder=21;return s;}
+function rulDot(p){const m=new THREE.Mesh(new THREE.SphereGeometry(0.028,12,8),MRUP);m.position.copy(p);m.renderOrder=20;RUL.g.add(m);}
+function rulClear(){RUL.g.children.slice().forEach(o=>{RUL.g.remove(o);if(o.geometry&&!o.isSprite)o.geometry.dispose();if(o.isSprite){o.material.map.dispose();o.material.dispose();}});RUL.p=null;req();}
+function rulTap(cx,cy){const h=pick(cx,cy);if(!h.length){showTip('Тут немає поверхні — торкніться стіни, підлоги чи предмета',cx,cy);return;}const p=h[0].point.clone();
+ if(!RUL.p){RUL.p=p;rulDot(p);showTip('Перша точка є. Торкніться другої',cx,cy);req();return;}
+ const a=RUL.p,L=a.distanceTo(p);rulDot(p);const ln=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.011,L,6),MRUP);ln.position.copy(a).add(p).multiplyScalar(0.5);ln.quaternion.setFromUnitVectors(V(0,1,0),p.clone().sub(a).normalize());ln.renderOrder=19;RUL.g.add(ln);
+ const s=rulText(mm(L)+' мм');s.position.copy(a).add(p).multiplyScalar(0.5);RUL.g.add(s);RUL.p=null;
+ showTip('Відстань '+mm(L)+' мм<br><span>по підлозі '+mm(Math.hypot(p.x-a.x,p.z-a.z))+' · по висоті '+mm(Math.abs(p.y-a.y))+'</span>',cx,cy);req();}
+{const i0=identify;identify=function(cx,cy){if(RUL.on){rulTap(cx,cy);return;}return i0(cx,cy);};}
+const mkB=(t,id,fn,after)=>{const b=document.createElement('button');b.textContent=t;b.id=id;b.onclick=fn;after.after(b);return b;};
+const bRul=mkB('Рулетка','bRul',()=>{RUL.on=!RUL.on;bRul.classList.toggle('on',RUL.on);if(!RUL.on)rulClear();else showTip('Рулетка: торкніться двох точок');},document.getElementById('bRoof'));
+
+/* ================== ФОТО І ПОСИЛАННЯ НА ВИД ================== */
+function saveFile(name,href){const a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();}
+function photo(){render();const u=cv.toDataURL('image/jpeg',0.93);saveFile('budynok-v'+VR.v+'-'+Date.now()%1e6+'.jpg',u);showTip('Фото виду збережено');}
+function viewLink(){const r=v=>Math.round(v*100)/100,b=/github\.io$/.test(location.hostname)||location.protocol==='file:'?location.href.split('#')[0]:'https://mrfrocor.github.io/budynok-3d/';
+ return b+'#v'+VR.v+'@'+[tg.x,tg.y,tg.z,th0,ph,rd,TOD.h].map(r).join(',')+','+CUR+','+(ROOF.visible?1:0)+','+TOD.se;}
+function shareView(){const u=viewLink(),ok=()=>showTip('Посилання на цей вид скопійовано');const alt=()=>prompt('Скопіюйте посилання на цей вид:',u);
+ try{navigator.clipboard.writeText(u).then(ok,alt);}catch(e){alt();}}
+function openView(hs){const m=String(hs).match(/^#v([123])@(.+)$/);if(!m)return false;const a=m[2].split(','),n=a.slice(0,9).map(Number);if(n.length<9||n.some(v=>!isFinite(v)))return false;
+ if(+m[1]!==VR.v)setVariant(+m[1],false);if(SEAS[a[9]])TOD.se=a[9];setStage(Math.round(n[7]),false);setTime(Math.max(0,Math.min(24,n[6])));setRoof(!!n[8]);
+ setView({tg:[n[0],n[1],n[2]],th:n[3],ph:Math.min(1.5,Math.max(0.03,n[4])),rd:Math.min(60,Math.max(1.6,n[5])),keepRoof:1},true);return true;}
+const bPh=mkB('Фото','bPh',photo,bRul);mkB('Посилання','bLn',shareView,bPh);
+{const b=document.createElement('button');b.textContent='Фото';b.onclick=photo;document.querySelector('#wk .wb').appendChild(b);}
+setTimeout(()=>openView(HASH0),30);addEventListener('hashchange',e=>openView('#'+(String(e.newURL).split('#')[1]||'')));
+
+/* ================== ДОБА ЗА 24 СЕКУНДИ ================== */
+let DPL=null;
+function dayPlay(){if(DPL){clearInterval(DPL);DPL=null;}else{let t=performance.now();DPL=setInterval(()=>{const n=performance.now(),d=Math.min(0.25,(n-t)/1000);t=n;setTime((TOD.h+d)%24);},80);}
+ document.querySelectorAll('.dpl').forEach(b=>b.textContent=DPL?'⏸ Зупинити':'▶ Доба за 24 секунди');}
+{const l0=lookHTML;lookHTML=function(){return '<div class="seg"><button class="dpl">'+(DPL?'⏸ Зупинити':'▶ Доба за 24 секунди')+'</button></div>'+l0();};
+ const b0=bindExtra;bindExtra=function(C){b0(C);C.querySelectorAll('.dpl').forEach(b=>b.onclick=dayPlay);if(tab==='data')bindData(C);};}
+
+/* ================== ВКЛАДКА «ДАНІ» ================== */
+const f2=v=>v.toFixed(2).replace('.',','),f0=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,' ');
+const WOOD=[['Дуб',700,4.0],['Граб',740,4.0],['Бук',690,4.0],['Ясен',680,4.0],['Береза',620,4.0],['Вільха',520,4.0],['Сосна',500,4.2]];
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const DT={s:'bld',w:0,kw:7,h:3,d:4,days:176,ta:-0.1,pr:LS.get('budynok-prices',{}),en:LS.get('budynok-energy',{gas:''})};
+function finCalc(){const cosR=Math.cos(Math.PI/6),A=(img,G)=>G.children.filter(m=>m.isMesh&&m.geometry.type==='PlaneGeometry'&&m.material.map&&m.material.map.image===img.image).reduce((s,m)=>s+m.geometry.parameters.width*m.geometry.parameters.height,0);
+ const wood=A(TX.wood,FL),tF=A(TX.tileF,FL),tB=A(TX.tileB,FL),tW=A(TX.tileW,WL),tK=A(TX.tileK,WL);
+ const rooms=HROOMS.map(r=>{const w=r[3]-r[2],d=r[5]-r[4],a=w*d,win=r[7].filter(o=>o[1]!==2.1).reduce((s,o)=>s+o[0]*o[1],0),op=r[7].reduce((s,o)=>s+o[0]*o[1],0);return {n:r[0],w,d,a,v:a*H,p:2*(w+d),win,wall:2*(w+d)*H-op};});
+ const sum=k=>rooms.reduce((s,r)=>s+r[k],0),LX=RF.xb-RF.xa,main=LX*((RF.zr-RF.zn)+(5.1-RF.zr))/cosR+(LX-(RF.cx2-RF.cx1))*(RF.zs-5.1)/cosR,can=(RF.cx2-RF.cx1)*(RF.cz-5.1)/Math.cos(5*Math.PI/180);
+ const st=RACKS.reduce((s,r)=>s+r.st,0),solid=RACKS.reduce((s,r)=>s+r.solid,0),n=RACKS.reduce((s,r)=>s+r.n,0);
+ return {rooms,A:sum('a'),V:sum('v'),win:sum('win'),wall:sum('wall')-tW-tK,ceil:sum('a'),wood,tF,tB,tW,tK,main,can,st,solid,n,dry:rooms.filter(r=>r.n!=='Санвузол'&&r.n!=='Кухня').reduce((s,r)=>s+r.p,0)};}
+const FQ=()=>{const c=finCalc();return [['Паркет / ламінат',c.wood,'м²',1.1],['Керамограніт світлий 600×600 (хол, кухня)',c.tF,'м²',1.1],['Керамограніт графіт 600×600 (санвузол)',c.tB,'м²',1.1],['Плитка стін санвузла 600×300',c.tW,'м²',1.1],['Плитка кухонного фартуха 75×300',c.tK,'м²',1.1],
+ ['Фарбування стін усередині',c.wall,'м²',1.05],['Стеля',c.ceil,'м²',1.05],['Плінтус (без кухні й санвузла)',c.dry,'м',1.1],
+ ['Металочерепиця (дах і навіс)',c.main+c.can,'м²',1.12],['Терасна дошка 140×26',Math.ceil(3.3/0.146)*12.5,'м',1.1],['Дрова для перегородок',c.st,'складометр',1]];};
+function roomsHTML(c){return '<table class="bom"><tr><th>Кімната</th><th>Розмір</th><th>Площа</th><th>Об’єм</th><th>Вікно : підлога</th></tr>'+c.rooms.map(r=>'<tr><td>'+r.n+'</td><td class="n">'+f2(r.w)+'×'+f2(r.d)+'</td><td class="n">'+f2(r.a)+'</td><td class="n">'+f1(r.v)+'</td><td class="n">'+(r.win?'1 : '+f1(r.a/r.win):'—')+'</td></tr>').join('')+
+ '<tr><td><b>Разом</b></td><td></td><td class="n"><b>'+f2(c.A)+' м²</b></td><td class="n"><b>'+f1(c.V)+' м³</b></td><td></td></tr></table>';}
+function kv(a){return '<table class="bom">'+a.map(r=>'<tr><td>'+r[0]+'</td><td class="n"><b>'+r[1]+'</b></td></tr>').join('')+'</table>';}
+function seasonE(){return heatCalc().reduce((s,r)=>{const te=CITIES[HC.city][1];return s+r.Q/(r.ti-te)*Math.max(0,r.ti-DT.ta)*24*DT.days/1000;},0);}
+function budRows(){const a={};for(let s=1;s<=LST;s++){const b=BOM[s];if(b)Object.keys(b).forEach(k=>{const e=a[k]||(a[k]={L:0,n:0});e.L+=b[k].L;e.n+=b[k].n;});}
+ const net=Object.keys(a).filter(k=>a[k].L>1e-6||a[k].n>0).map(k=>a[k].L>0?[k,Math.ceil(a[k].L*1.15),'м','Мережі: труби й кабелі']:[k,a[k].n,'шт.','Мережі: вироби']).sort((p,q)=>p[3].localeCompare(q[3],'uk')||p[0].localeCompare(q[0],'uk'));
+ return net.concat(FQ().map(r=>[r[0],Math.ceil(r[1]*r[3]*10)/10,r[2],'Оздоблення, дах і тераса']));}
+const budSum=()=>budRows().reduce((s,r)=>s+r[1]*(+DT.pr[r[0]]||0),0);
+function budCSV(){const q=t=>'"'+String(t).replace(/"/g,'""')+'"',n=v=>String(v).replace('.',',');
+ const L=[['Розділ','Позиція','Кількість із запасом','Од.','Ціна, грн','Сума, грн'].map(q).join(';')].concat(budRows().map(r=>{const p=+DT.pr[r[0]]||0;return [q(r[3]),q(r[0]),n(r[1]),q(r[2]),p?n(p):'',p?n(Math.round(r[1]*p*100)/100):''].join(';');}));
+ return '\ufeff'+L.join('\r\n');}
+function dataHTML(){const c=finCalc(),h='<div class="seg wrap two">'+[['bld','Будинок'],['fin','Оздоблення'],['wood','Дрова й сезон'],['bud','Кошторис']].map(b=>'<button data-ds="'+b[0]+'" class="'+(DT.s===b[0]?'on':'')+'">'+b[1]+'</button>').join('')+'</div>';
+ if(DT.s==='bld')return h+roomsHTML(c)+'<p class="mu">Вікно : підлога — орієнтир природного світла: для житлової кімнати добре, коли не гірше ніж 1 : 8.</p>'+
+  kv([['Пляма забудови 15,6 × 5,1 м',f1(15.6*5.1)+' м²'],['Корисна площа кімнат',f1(c.A)+' м²'],['Висота стелі',mm(H)+' мм'],['Скління',f2(c.win)+' м²'],['Покрівля будинку 30°',f1(c.main)+' м²'],['Навіс тераси 5°',f1(c.can)+' м²'],['Гребінь над ґрунтом',f2(yRoof(RF.zr)+0.215)+' м'],['Тераса 12,5 × 3,3 м',f1(12.5*3.3)+' м²'],['Вода з даху за дощ 10 мм',f0((RF.xb-RF.xa)*(RF.zs-RF.zn)*10+(RF.cx2-RF.cx1)*(RF.cz-RF.zs)*10)+' л']]);
+ if(DT.s==='fin')return h+'<table class="bom"><tr><th>Матеріал</th><th>за моделлю</th><th>із запасом</th></tr>'+FQ().map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+f1(r[1])+'</td><td class="n"><b>'+f1(r[1]*r[3])+' '+r[2]+'</b></td></tr>').join('')+'</table><p class="mu">Площі зняті з поверхонь моделі. Запас: плитка, підлога, дошка — 10 %, фарба і стеля — 5 %, покрівля — 12 %. Прорізи внутрішніх дверей зі стін не віднято.</p>';
+ if(DT.s==='wood'){const w=WOOD[DT.w],kg=c.solid*w[1],kwh=kg*w[2],perH=DT.kw/(w[2]*0.75),hrs=kg/perH,E=seasonE(),gas=E/(9.4*0.93),Q=heatCalc().reduce((s,r)=>s+r.Q,0)/1000,g=+String(DT.en.gas).replace(',','.')||0;
+  return h+'<div class="lr"><b>Дров’яні перегородки</b></div><table class="bom"><tr><th>Стелаж</th><th>Полін</th><th>Складометр</th><th>Вага</th></tr>'+RACKS.map(r=>'<tr><td>'+r.name.replace('Дров’яна ','')+' <span class="mu">'+f2(r.L)+'×'+f2(r.h)+' м</span></td><td class="n">'+r.n+'</td><td class="n">'+f2(r.st)+'</td><td class="n">'+f0(r.solid*w[1])+' кг</td></tr>').join('')+
+   '<tr><td><b>Разом</b></td><td class="n"><b>'+c.n+'</b></td><td class="n"><b>'+f2(c.st)+'</b></td><td class="n"><b>'+f0(kg)+' кг</b></td></tr></table>'+
+   '<p class="mu">Навантаження під високим стелажем ≈ '+f0(Math.max.apply(null,RACKS.map(r=>r.solid*w[1]/(r.L*0.33))))+' кг/м² — більше, ніж тримає звичайний настил. Під кожен стелаж потрібні свої палі й подвійні лаги. Від стіни будинку залишено прохід, тож дрова її не торкаються.</p>'+
+   '<div class="hcf"><label>Порода <select data-dw>'+WOOD.map((q,i)=>'<option value="'+i+'"'+(i===DT.w?' selected':'')+'>'+q[0]+'</option>').join('')+'</select></label><label>Потужність каміна, кВт <input type="number" min="3" max="20" step="1" data-dn="kw" value="'+DT.kw+'"></label><label>Годин за вечір <input type="number" min="1" max="24" step="1" data-dn="h" value="'+DT.h+'"></label><label>Вечорів на тиждень <input type="number" min="1" max="7" step="1" data-dn="d" value="'+DT.d+'"></label></div>'+
+   (VR.v===1?'<p>У варіанті 1 каміна немає — розрахунок покаже запас, якщо обрати варіант 2 або 3.</p>':'')+
+   kv([['Тепла в усіх дровах',f0(kwh)+' кВт·год'],['Витрата',f1(perH)+' кг/год'],['Вистачить на',f0(hrs/DT.h)+' вечорів'],['Або на',f1(hrs/DT.h/DT.d)+' тижнів']])+
+   (VR.v>1?'<p style="color:#c92a2a">У моделі стоїть топка 14 кВт, а весь дім у найхолодніший день втрачає ≈ '+f1(Q)+' кВт. На повній потужності буде спекотно — варто взяти топку меншої потужності або з теплоакумулятором.</p>':'')+
+   '<div class="lr"><b>Опалення за сезон</b></div><div class="hcf"><label>Діб опалення <input type="number" min="60" max="260" data-dn="days" value="'+DT.days+'"></label><label>Середня надворі, °C <input type="number" step="0.1" min="-15" max="12" data-dn="ta" value="'+DT.ta+'"></label><label>Ціна газу, грн/м³ <input type="number" step="0.01" min="0" data-dg value="'+DT.en.gas+'" placeholder="ваш тариф"></label></div>'+
+   kv([['Потреба в теплі',f0(E)+' кВт·год'],['Газ',f0(gas)+' м³']].concat(g?[['Вартість газу',f0(gas*g)+' грн']]:[]))+
+   '<p class="mu">Утеплення і місто беруться з вкладки «Тепло». 176 діб і −0,1 °C — орієнтир для Києва, для іншого міста змініть. Припущення: вологість дров 20 %, ККД топки 75 %, котла 93 %, газ 9,4 кВт·год/м³. Тепло від людей, техніки й сонця не враховано, тож реально буде трохи менше.</p>';}
+ let sec='';return h+'<p class="mu">Впишіть свої ціни за одиницю — сума рахується одразу, ціни лишаються в цьому браузері. Кількість уже із запасом.</p><div class="lr"><b>Разом</b> <b id="budT">'+f0(budSum())+' грн</b></div><div class="seg"><button data-csv>Завантажити таблицю (CSV)</button></div><table class="bom">'+
+  budRows().map(r=>{const t=r[3]!==sec?'<tr><th>'+(sec=r[3])+'</th><th>к-сть</th><th>ціна, грн</th></tr>':'';return t+'<tr><td>'+r[0]+'</td><td class="n">'+String(r[1]).replace('.',',')+' '+r[2]+'</td><td class="n"><input class="pr" type="number" min="0" step="0.01" data-pr="'+r[0].replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" value="'+(DT.pr[r[0]]||'')+'"></td></tr>';}).join('')+'</table><p class="mu">Роботи, стіни, фундамент, вікна, двері й меблі сюди не входять.</p>';}
+function bindData(C){const q=s=>C.querySelectorAll(s);q('[data-ds]').forEach(b=>b.onclick=()=>{DT.s=b.dataset.ds;drawCard();C.scrollTop=0;});
+ q('[data-dw]').forEach(e=>e.onchange=()=>{DT.w=+e.value;drawCard();});
+ q('[data-dn]').forEach(e=>e.onchange=()=>{const v=parseFloat(e.value);if(isFinite(v))DT[e.dataset.dn]=Math.min(+e.max,Math.max(+e.min,v));drawCard();});
+ q('[data-dg]').forEach(e=>e.onchange=()=>{DT.en.gas=e.value;LS.set('budynok-energy',DT.en);drawCard();});
+ q('[data-pr]').forEach(e=>e.oninput=()=>{const v=parseFloat(e.value);if(v>0)DT.pr[e.dataset.pr]=v;else delete DT.pr[e.dataset.pr];LS.set('budynok-prices',DT.pr);C.querySelector('#budT').textContent=f0(budSum())+' грн';});
+ q('[data-csv]').forEach(b=>b.onclick=()=>{const u=URL.createObjectURL(new Blob([budCSV()],{type:'text/csv;charset=utf-8'}));saveFile('budynok-koshtorys-v'+VR.v+'.csv',u);setTimeout(()=>URL.revokeObjectURL(u),4000);});}
+/* стрілки у полях вводу не перемикають етапи */
+document.getElementById('card').addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')e.stopPropagation();});
+applyLight();drawCard();
+
+window.__dbg={RACKS:RACKS,TBOX:TBOX,finCalc:finCalc,budRows:budRows,budCSV:budCSV,viewLink:viewLink,seasonE:seasonE,rulTap:rulTap,RUL:RUL,photo:photo,DT:DT,VR:VR,setVariant:setVariant,ROOF:ROOF,TER:TER,setRoof:setRoof,setStage:setStage,setScene:setScene,walkSet:walkSet,drill:drill,drillReset:drillReset,setTime:setTime,setFlow:setFlow,heatCalc:heatCalc,toggleRoom:toggleRoom,WK:WK,DOORS:DOORS,identify:identify,blocked:blocked,setDoor:setDoor,SG:SG,FU:FU,WL:WL,LAY:LAY,STAGES:STAGES,BOM:BOM,BL:BL,setView:setView,req:req,DIMS:DIMS,R:R,get cam(){return cam;}};
 })();
 </script></body></html>
