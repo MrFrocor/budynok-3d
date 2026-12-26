@@ -41,6 +41,7 @@ button.on{background:#1d1f1e;color:#fff;border-color:#1d1f1e}
 #card select{font-size:13px;padding:4px}#card .lr{margin:10px 0 4px;display:flex;justify-content:space-between}
 #card input[type=range]{width:100%}#card .seg.wrap{flex-wrap:wrap}#card .seg.wrap button{flex:1 1 30%}
 #card input[type=number]{font-size:14px;padding:4px 6px;border:1px solid #ccc;border-radius:5px;width:100%;box-sizing:border-box}#card input.pr{width:84px;text-align:right}
+#card input.rp{width:66px}#card .rbn button{padding:7px 0;min-width:0}
 #card .cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}#card .cols label{display:flex;align-items:center;gap:6px;font-size:12.5px}
 #card input[type=color]{width:30px;height:22px;padding:0;border:1px solid #ccc;border-radius:4px}#card .ck{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}
 #wk button.on{background:#12b886;color:#fff;border-color:#12b886}
@@ -61,7 +62,7 @@ button.on{background:#1d1f1e;color:#fff;border-color:#1d1f1e}
 #mtip span{color:#c3c9cd;font-size:12px}
 @media (max-width:700px){#wTime{top:calc(10px + env(safe-area-inset-top));right:auto;left:10px;width:calc(100% - 210px)}#wk .wb{max-width:100%;top:calc(150px + env(safe-area-inset-top))}#wHelp{bottom:auto;top:calc(276px + env(safe-area-inset-top));max-width:92%;font-size:12px}}
 #card .seg.wrap.two button{flex:1 1 44%}
-@media (max-width:700px){#bot{gap:5px}#bot button{padding:7px 9px;font-size:12.5px}body #hint{bottom:calc(172px + env(safe-area-inset-bottom))}#pnl .tk{width:19px;height:19px;font-size:9.5px}}
+@media (max-width:700px){#pnl .tabs{gap:3px}#pnl .tabs button{padding:7px 1px;font-size:11.5px}#pnl .tabs #bMin{flex:0 0 28px}#bot{gap:5px}#bot button{padding:7px 9px;font-size:12.5px}body #hint{bottom:calc(172px + env(safe-area-inset-bottom))}#pnl .tk{width:19px;height:19px;font-size:9.5px}}
 #hint{top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom))}
 #hint{position:fixed;left:0;right:0;top:calc(52px + env(safe-area-inset-top));text-align:center;font-size:12px;color:#3b3f3d;pointer-events:none;transition:opacity .6s;padding:0 12px}
 </style></head><body>
@@ -69,7 +70,7 @@ button.on{background:#1d1f1e;color:#fff;border-color:#1d1f1e}
 <div class="bar" id="top"></div>
 <div id="pnl"><div class="sh"><button class="ar" id="sPrev">‹</button><div class="tl"><div id="tks"></div></div><button class="ar" id="sNext">›</button></div>
 <div id="stT"></div><div id="stS"></div>
-<div class="tabs"><button data-t="work">Роботи</button><button data-t="mat">Матеріали</button><button data-t="lay">Шари</button><button data-t="heat">Тепло</button><button data-t="data">Дані</button><button data-t="look">Вигляд</button><button id="bMin">▴</button></div>
+<div class="tabs"><button data-t="work">Роботи</button><button data-t="mat">Матеріали</button><button data-t="lay">Шари</button><button data-t="heat">Тепло</button><button data-t="roof">Дах</button><button data-t="data">Дані</button><button data-t="look">Вигляд</button><button id="bMin">▴</button></div>
 <div id="card"></div></div>
 <div id="wk"><div class="wb"><button id="wExit">✕ Вийти</button><button id="wLight">Світло: День</button><button id="wFlow">Потоки</button><button id="wDrill">Аварія: протікання</button><button id="wClean">Вигляд: готовий дім</button><button id="wHome">До входу</button></div>
 <canvas id="wMap" width="352" height="204"></canvas><div id="wRoom"></div><div id="wTime"><span class="tLab">13:00</span><input type="range" class="tR" min="0" max="24" step="0.25" value="13"></div>
@@ -1064,7 +1065,7 @@ function drawCard(){const C=document.getElementById('card'),st=STAGES[CUR];let h
   '<label><input type="checkbox" id="cLab"'+(labOn?' checked':'')+'> Підписи</label>'+
   '<label>Меблі: <select id="sFu"><option value="0">тверді</option><option value="1">привид</option><option value="2">сховані</option></select></label>'+
   '<div class="seg"><button id="bAll1">Усі шари</button><button id="bAll0">Зняти всі</button></div></div>';}
- if(tab==='heat')h=heatHTML();if(tab==='data')h=dataHTML();if(tab==='look')h=lookHTML();
+ if(tab==='heat')h=heatHTML();if(tab==='data')h=dataHTML();if(tab==='roof')h=roofHTML();if(tab==='look')h=lookHTML();
  C.innerHTML=h;bindExtra(C);
  C.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>setScene(b.dataset.sc));
  C.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{bomAll=b.dataset.b==='1';drawCard();});
@@ -1394,10 +1395,11 @@ function roofTex(){const c=document.createElement('canvas');c.width=64;c.height=
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
 const TT=roofTex();
 const MRT=new THREE.MeshStandardMaterial({map:TT,roughness:0.5,metalness:0.35});
+const MPRF=new THREE.MeshStandardMaterial({map:(()=>{const c=document.createElement('canvas');c.width=64;c.height=8;const g=c.getContext('2d');g.fillStyle='#41464d';g.fillRect(0,0,64,8);g.fillStyle='rgba(255,255,255,0.13)';g.fillRect(6,0,20,8);g.fillStyle='rgba(0,0,0,0.4)';g.fillRect(26,0,5,8);g.fillRect(1,0,5,8);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;})(),roughness:0.5,metalness:0.35});
 const MFAS=mat('#3a3f46',0.6),MSOF=mat('#b08a62',0.7),MGUT=mat('#2f3338',0.4),MPOST=mat('#a27a52',0.65),MDECK=mat('#8f6b4a',0.8),MDECK2=mat('#9c7754',0.8),MDKS=mat('#5d4632',0.9);
 /* похила плита: від (z1,y1) до (z2,y2) по верху, товщина th униз по нормалі */
 function slab(x1,x2,z1,y1,z2,y2,th,mats,par,rep){const L=Math.hypot(z2-z1,y2-y1),a=Math.atan2(y2-y1,z2-z1);
- const ms=mats.map(m=>m===MRT?(()=>{const q=MRT.clone();q.map=TT.clone();q.map.needsUpdate=true;q.map.repeat.set((x2-x1)/0.36,L/0.35);return q;})():m);
+ const ms=mats.map(m=>m===MRT||m===MPRF?(()=>{const q=m.clone();q.map=m.map.clone();q.map.needsUpdate=true;q.map.repeat.set((x2-x1)/(m===MRT?0.36:0.2),L/0.35);return q;})():m);
  const me=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,th,L),ms);me.rotation.x=-a;
  const nz=-Math.sin(-a),ny=Math.cos(a);me.position.set((x1+x2)/2,(y1+y2)/2-ny*th/2,(z1+z2)/2+Math.sin(a)*th/2);
  me.castShadow=true;me.receiveShadow=true;par.add(me);return me;}
@@ -1409,7 +1411,7 @@ const yRoof=z=>RF.y0+(RF.zr-Math.abs(z-RF.zr))*RF.t;
  [[0,0.38],[15.22,15.6]].forEach(q=>{const sh=new THREE.Shape();sh.moveTo(0,2.62);sh.lineTo(5.1,2.62);sh.lineTo(RF.zr,yRoof(RF.zr)-0.3);sh.closePath();
   const g=new THREE.ExtrudeGeometry(sh,{depth:q[1]-q[0],bevelEnabled:false});const me=new THREE.Mesh(g,MW);me.rotation.y=Math.PI/2;me.position.set(q[0],0,0);
   /* Shape у площині (x=z, y=y); після повороту на 90° вісь x→-z: дзеркалимо */
-  me.scale.set(1,1,1);me.rotation.y=-Math.PI/2;me.position.set(q[1],0,0);me.castShadow=me.receiveShadow=true;ROOF.add(rnm(me,'Фронтон (газоблок, утеплення, штукатурка)'));});
+  me.scale.set(1,1,1);me.rotation.y=-Math.PI/2;me.position.set(q[1],0,0);me.castShadow=me.receiveShadow=true;ROOF.add(rnm(me,'Фронтон: газоблок 200 мм, штукатурка'));});
  /* північний схил */
  rnm(slab(RF.xa,RF.xb,RF.zn,yRoof(0)-(0-RF.zn)*RF.t,RF.zr,yRoof(RF.zr),RF.th,P,ROOF),'Покрівля: металочерепиця 0,5 мм, крокви 50×150 крок 600, ухил 30°');
  /* південний схил до стіни + звиси обабіч навісу */
@@ -1419,8 +1421,8 @@ const yRoof=z=>RF.y0+(RF.zr-Math.abs(z-RF.zr))*RF.t;
  const rg=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,RF.xb-RF.xa,12,1,false,0,Math.PI),MFAS);rg.rotation.z=Math.PI/2;rg.rotation.x=0;rg.position.set((RF.xa+RF.xb)/2,yRoof(RF.zr)+0.01,RF.zr);ROOF.add(rnm(rg,'Гребінь'));
  /* навіс над терасою: продовження південного схилу під 5° */
  const yc=z=>yRoof(5.1)-(z-5.1)*RF.ct;
- rnm(slab(RF.cx1,RF.cx2,5.1,yRoof(5.1),RF.cz,yc(RF.cz),0.12,[MFAS,MFAS,MRT,MSOF,MFAS,MFAS],ROOF),'Навіс тераси: металочерепиця по латах, ухил 5°');
- for(let x=RF.cx1+0.08;x<RF.cx2;x+=0.95)rnm(slab(x-0.03,x+0.03,5.1,yc(5.1)-0.12,8.32,yc(8.32)-0.12,0.15,[MPOST,MPOST,MPOST,MPOST,MPOST,MPOST],ROOF),'Крокви навісу 60×150');
+ rnm(slab(RF.cx1,RF.cx2,5.1,yRoof(5.1),RF.cz,yc(RF.cz),0.12,[MFAS,MFAS,MPRF,MSOF,MFAS,MFAS],ROOF),'Навіс тераси: профнастил ПК-35 цілим листом, ухил 5°');
+ for(let i=0,x;i<15;i++)x=RF.cx1+0.05+i*8.5/14,rnm(slab(x-0.025,x+0.025,5.1,yc(5.1)-0.12,8.32,yc(8.32)-0.12,0.2,[MPOST,MPOST,MPOST,MPOST,MPOST,MPOST],ROOF),'Крокви навісу 50×200, крок 600');
  const zb=8.25,yb=yc(8.33)-0.12-0.02;rnm(B(RF.cx1,RF.cx2,yb-0.22,yb,zb-0.08,zb+0.08,MPOST,ROOF),'Прогін навісу: клеєний брус 160×220');
  [4.0,8.2,12.4].forEach(x=>rnm(B(x-0.07,x+0.07,-0.04,yb-0.22,zb-0.07,zb+0.07,MPOST,ROOF),'Стовп тераси: клеєний брус 140×140 на бетонній опорі'));
  /* жолоби та водостоки */
@@ -1901,7 +1903,7 @@ function finCalc(){const cosR=Math.cos(Math.PI/6),A=(img,G)=>G.children.filter(m
  return {rooms,A:sum('a'),V:sum('v'),win:sum('win'),wall:sum('wall')-tW-tK,ceil:sum('a'),wood,tF,tB,tW,tK,main,can,st,solid,n,dry:rooms.filter(r=>r.n!=='Санвузол'&&r.n!=='Кухня').reduce((s,r)=>s+r.p,0)};}
 const FQ=()=>{const c=finCalc();return [['Паркет / ламінат',c.wood,'м²',1.1],['Керамограніт світлий 600×600 (хол, кухня)',c.tF,'м²',1.1],['Керамограніт графіт 600×600 (санвузол)',c.tB,'м²',1.1],['Плитка стін санвузла 600×300',c.tW,'м²',1.1],['Плитка кухонного фартуха 75×300',c.tK,'м²',1.1],
  ['Фарбування стін усередині',c.wall,'м²',1.05],['Стеля',c.ceil,'м²',1.05],['Плінтус (без кухні й санвузла)',c.dry,'м',1.1],
- ['Металочерепиця (дах і навіс)',c.main+c.can,'м²',1.12],['Терасна дошка 140×26',Math.ceil(3.3/0.146)*12.5,'м',1.1],['Дрова для перегородок',c.st,'складометр',1]];};
+ ['Металочерепиця (дах)',c.main,'м²',1.12],['Профнастил ПК-35 (навіс)',c.can,'м²',1.15],['Терасна дошка 140×26',Math.ceil(3.3/0.146)*12.5,'м',1.1],['Дрова для перегородок',c.st,'складометр',1]];};
 function roomsHTML(c){return '<table class="bom"><tr><th>Кімната</th><th>Розмір</th><th>Площа</th><th>Об’єм</th><th>Вікно : підлога</th></tr>'+c.rooms.map(r=>'<tr><td>'+r.n+'</td><td class="n">'+f2(r.w)+'×'+f2(r.d)+'</td><td class="n">'+f2(r.a)+'</td><td class="n">'+f1(r.v)+'</td><td class="n">'+(r.win?'1 : '+f1(r.a/r.win):'—')+'</td></tr>').join('')+
  '<tr><td><b>Разом</b></td><td></td><td class="n"><b>'+f2(c.A)+' м²</b></td><td class="n"><b>'+f1(c.V)+' м³</b></td><td></td></tr></table>';}
 function kv(a){return '<table class="bom">'+a.map(r=>'<tr><td>'+r[0]+'</td><td class="n"><b>'+r[1]+'</b></td></tr>').join('')+'</table>';}
@@ -1940,6 +1942,124 @@ function bindData(C){const q=s=>C.querySelectorAll(s);q('[data-ds]').forEach(b=>
 document.getElementById('card').addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')e.stopPropagation();});
 applyLight();drawCard();
 
-window.__dbg={RACKS:RACKS,TBOX:TBOX,finCalc:finCalc,budRows:budRows,budCSV:budCSV,viewLink:viewLink,seasonE:seasonE,rulTap:rulTap,RUL:RUL,photo:photo,DT:DT,VR:VR,setVariant:setVariant,ROOF:ROOF,TER:TER,setRoof:setRoof,setStage:setStage,setScene:setScene,walkSet:walkSet,drill:drill,drillReset:drillReset,setTime:setTime,setFlow:setFlow,heatCalc:heatCalc,toggleRoom:toggleRoom,WK:WK,DOORS:DOORS,identify:identify,blocked:blocked,setDoor:setDoor,SG:SG,FU:FU,WL:WL,LAY:LAY,STAGES:STAGES,BOM:BOM,BL:BL,setView:setView,req:req,DIMS:DIMS,R:R,get cam(){return cam;}};
+/* ================== ДАХ ПОЕТАПНО: МОНТАЖ СВОЇМИ РУКАМИ І ВАРТІСТЬ ================== */
+const RBS={s:0,mode:'st',pr:LS.get('budynok-roof-prices',{}),play:null,rev:null,busy:false,det:[],org:[]};
+{const RB=new THREE.Group();ROOF.add(RB);
+ const MT=mat('#d3a873',0.85),MT2=mat('#c49862',0.85),MTB=mat('#b98d58',0.9),MCON=mat('#a9a8a4',0.95),MSTL=mat('#8f969c',0.4,0.7),MMEM=mat('#5c646b',0.9),MWOOL=mat('#e2c65a',1),MFLT=mat('#26282a',0.95);MMEM.side=THREE.DoubleSide;
+ const D=(o,n,a,b,ins)=>{rnm(o,n);const d={o,a,b,ins:!!ins};RBS.det.push(d);return d;},six=m=>[m,m,m,m,m,m];
+ const bar=(x1,x2,z1,z2,f,th,m)=>slab(x1,x2,z1,f(z1),z2,f(z2),th,six(m),RB);
+ const yr=z=>yRoof(z)-0.115,yc=z=>yRoof(5.1)-(z-5.1)*RF.ct,X0=0.03,NP=27,xs=[...Array(NP)].map((_,i)=>X0+i*(15.54/(NP-1)));
+ /* 1: кладка до 2,40, армопояс 380×250, шпильки */
+ [[0,15.6,0,0.38],[0,15.6,4.72,5.1],[0,0.38,0.38,4.72],[15.22,15.6,0.38,4.72]].forEach(q=>{D(B(q[0],q[1],2.3,2.4,q[2],q[3],MW,RB),'Останній ряд кладки до позначки 2,40',1,8,1);D(B(q[0],q[1],2.4,2.65,q[2],q[3],MCON,RB),'Армопояс: бетон 380×250, 4 стрижні Ø12',1,8,1);});
+ [0.225,4.875].forEach(z=>{for(let i=0;i<14;i++){const x=0.35+i*1.146;D(CY(x,z,2.6,2.83,0.012,0.012,MSTL,RB,8),'Шпилька М12, крок 1,15 м',1,8,1);}
+  /* 2: гідроізоляція, мауерлат */
+  D(B(0,15.6,2.65,2.655,z-0.09,z+0.09,MFLT,RB),'Рубероїд під мауерлатом',2,8,1);D(B(0,15.6,2.655,2.805,z-0.075,z+0.075,MT2,RB),'Мауерлат: брус 150×150',2,8,1);});
+ /* 3: балки стелі */
+ xs.forEach(x=>D(B(x+0.03,x+0.08>15.6?15.6:x+0.08,2.805,3.005,0.25,4.85,MT,RB),'Балка стелі 50×200, крок 600 — вона ж затяжка крокв',3,8,1));
+ /* 4: крокви, ригелі, вітрові розкоси */
+ const pair=(x,fly)=>{const n=fly?'Крайня кроква звису 50×150':'Кроква 50×150, крок 600',zs=(x>RF.cx1&&x<RF.cx2)?5.2:RF.zs;
+  D(bar(x-0.025,x+0.025,RF.zn,2.55,yr,0.15,MT),n,4,8,1);D(bar(x-0.025,x+0.025,2.55,zs,yr,0.15,MT),n,4,8,1);
+  if(!fly)D(B(x+0.03,x+0.08,3.62,3.77,1.62,3.48,MT2,RB),'Ригель 50×150',4,8,1);};
+ xs.forEach(x=>pair(x));[RF.xa+0.03,RF.xb-0.03].forEach(x=>pair(x,true));
+ [[0.4,3.2],[15.2,12.4]].forEach(q=>[[0.4,2.35],[4.7,2.75]].forEach(z=>{const a=V(q[0],yr(z[0])-0.2,z[0]),b=V(q[1],yr(z[1])-0.2,z[1]),L=a.distanceTo(b),m=new THREE.Mesh(new THREE.BoxGeometry(0.1,L,0.025),MTB);m.position.copy(a).add(b).multiplyScalar(0.5);m.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());RB.add(m);D(m,'Вітровий розкіс: дошка 25×100',4,8,1);}));
+ /* обхід димоходу у варіантах 2 і 3: крокви й балки перерізані, відступ 150 мм від цегли */
+ [2,3].forEach(v=>{const ch=VR.P[v].on.find(o=>(o.userData.nm||'').indexOf('Димохід: цегла')===0);if(!ch)return;const g=ch.geometry.parameters,p=ch.position,h=[p.x-g.width/2-0.15,p.x+g.width/2+0.15,p.z-g.depth/2-0.15,p.z+g.depth/2+0.15];
+  const hitX=(a,b)=>b>h[0]&&a<h[1],cut=(a,b)=>[[a,Math.min(b,h[2])],[Math.max(a,h[3]),b]].filter(q=>q[1]-q[0]>0.05),N=(d)=>{d.on=v;};
+  const cr=xs.filter(x=>hitX(x-0.025,x+0.025)),cb=xs.filter(x=>hitX(x+0.03,x+0.08));
+  RBS.det.forEach(d=>{const n=d.o.userData.nm,x=d.o.position.x;if(d.on)return;if((n.indexOf('Кроква 50')===0&&cr.some(q=>Math.abs(q-x)<0.01))||((n.indexOf('Балка')===0||n.indexOf('Ригель')===0)&&(cb.some(q=>Math.abs(q+0.055-x)<0.01))))(d.off||(d.off=[])).push(v);});
+  cr.forEach(x=>{const zs=(x>RF.cx1&&x<RF.cx2)?5.2:RF.zs;[[RF.zn,2.55],[2.55,zs]].forEach(q=>cut(q[0],q[1]).forEach(c=>N(D(bar(x-0.025,x+0.025,c[0],c[1],yr,0.15,MT),'Кроква, перерізана біля димоходу',4,8,1))));});
+  cb.forEach(x=>cut(0.25,4.85).forEach(c=>N(D(B(x+0.03,x+0.08,2.805,3.005,c[0],c[1],MT,RB),'Балка стелі, перерізана біля димоходу',3,8,1))));
+  const nb=(L)=>[Math.max(...xs.filter(x=>x<Math.min(...L))),Math.min(...xs.filter(x=>x>Math.max(...L)))];
+  if(cr.length){const e=nb(cr);[h[2]-0.05,h[3]].forEach(z=>N(D(B(e[0],e[1],yr(z+0.025)-0.17,yr(z+0.025)-0.02,z,z+0.05,MT2,RB),'Обв’язка обходу димоходу 50×150, відступ 150 мм від цегли',4,8,1)));}
+  if(cb.length){const e=nb(cb);[h[2]-0.05,h[3]].forEach(z=>N(D(B(e[0]+0.08,e[1]+0.03,2.805,3.005,z,z+0.05,MT2,RB),'Обв’язка обходу димоходу 50×200, відступ 150 мм від цегли',3,8,1)));}});
+ /* 6: опори стовпів навісу */
+ [4.0,8.2,12.4].forEach(x=>D(B(x-0.13,x+0.13,-0.215,-0.04,8.12,8.38,MCON,RB),'Бетонна опора стовпа 260×260, глибина 1 м',6,9));
+ /* 7: мембрана, контробрешітка, обрешітка */
+ const zones=[[RF.xa,RF.xb,RF.zn,2.55,yRoof],[RF.xa,RF.xb,2.55,5.1,yRoof],[RF.xa,RF.cx1,5.1,RF.zs,yRoof],[RF.cx2,RF.xb,5.1,RF.zs,yRoof],[RF.cx1,RF.cx2,5.1,RF.cz,yc]];
+ zones.forEach((q,i)=>{const c=i===4,f=q[4],t=c?0.115:0.11;D(bar(q[0],q[1],q[2],q[3],z=>f(z)-t,0.004,MMEM),'Супердифузійна мембрана',7,8);
+  const cx=c?[...Array(15)].map((_,k)=>RF.cx1+0.05+k*(8.5/14)):xs.concat([RF.xa+0.03,RF.xb-0.03]).filter(x=>x>q[0]&&x<q[1]);
+  cx.forEach(x=>D(bar(x-0.025,x+0.025,q[2],q[3],z=>f(z)-0.07,0.04,MT2),'Контробрешітка 40×50',7,8));
+  const st=c?0.3:0.35*Math.cos(Math.PI/6);for(let z=q[2]+0.02;z<q[3]-0.08;z+=st)D(bar(q[0],q[1],z,z+0.087,z=>f(z)-0.045,0.025,MT),'Обрешітка 25×100, крок '+(c?300:350),7,8);});
+ /* 10: утеплення */
+ D(B(0.38,15.22,2.81,3.10,0.45,4.65,MWOOL,RB),'Мінвата 300 мм: 200 між балками + 100 упоперек',10,10,1);
+ /* снігозатримувач лишається і в готовому даху */
+ [0.07,0.14].forEach(h=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.013,0.013,15.6,8),MGUT);c.rotation.z=Math.PI/2;c.position.set(7.8,yRoof(4.6)+h,4.6);ROOF.add(rnm(c,'Трубчастий снігозатримувач над входом і терасою'));});
+ for(let x=0.3;x<15.5;x+=1.07)ROOF.add(rnm(B(x-0.015,x+0.015,yRoof(4.6)-0.02,yRoof(4.6)+0.16,4.58,4.62,MGUT,ROOF),'Трубчастий снігозатримувач над входом і терасою'));
+ const vset=new Set();[2,3].forEach(v=>VR.P[v].on.forEach(o=>vset.add(o)));
+ const T=[['Армопояс',9],['Фронтон',5],['Стовп',6],['Прогін',6],['Крокви навісу',6],['Жолоб',8],['Покрівля',9],['Звис',9],['Гребінь',9],['Навіс',9]];
+ ROOF.children.forEach(o=>{if(o===RB||vset.has(o))return;const n=o.userData.nm||'',t=T.find(q=>n.indexOf(q[0])===0);RBS.org.push({o,t:t?t[1]:10});});
+ RBS.org.forEach(q=>{if(q.t===10)q.t=9.5;});}
+
+/* етапи: назва, дні для двох людей, роботи, порада */
+const RST=[
+ ['Армопояс і шпильки','3–4 дні + 7 діб бетон',['Довести кладку до позначки 2,40 і вирівняти по рівню.','Опалубка з дошки 25 мм, каркас: 4 стрижні Ø12, хомути Ø6 через 300 мм, нахлест 50 см, кути — гнутими стрижнями.','Поставити шпильки М12 через 1,15 м у два ряди — так, щоб не потрапили під крокви.','Залити бетон С20/25 за один раз, накрити плівкою, поливати тиждень.'],'Перевірте діагоналі: різниця понад 10 мм потім вилізе на металочерепиці.'],
+ ['Мауерлат','1 день',['Обробити весь ліс антисептиком до монтажу, особливо торці.','Два шари рубероїду по армопоясу.','Просвердлити брус 150×150 під шпильки, стик — врубкою в пів дерева над шпилькою.','Затягнути гайки з широкими шайбами, за рік підтягнути.'],'Верх обох брусів має бути на одному рівні: ±3 мм.'],
+ ['Балки стелі','2 дні',['27 балок 50×200 з кроком 600 на мауерлат, кінці підрізати під ухил.','Кріпити кутниками з двох боків.','Настелити тимчасові дошки — це ваш робочий поміст.'],'Балка стягує пару крокв і не дає їм розсунути стіни. Без неї крокви не ставити.'],
+ ['Крокви','3–4 дні',['Зробити на землі шаблон пари: ухил 30°, врубка під мауерлат до 50 мм.','Поставити дві крайні пари, натягнути шнур по гребеню, тоді решту з кроком 600.','З’єднати: крокву з балкою — 5–6 цвяхів і болт М12, з мауерлатом — два кутники, вгорі — ригель 50×150.','Прибити вітрові розкоси 25×100 на обох кінцях.'],'Поки немає розкосів, кроквам потрібні тимчасові підпори: пориву вітру досить, щоб усе склалося.'],
+ ['Фронтони','2 дні',['Викласти трикутники з газоблоку 200 мм по армопоясу, різати за шнуром.','Лишити вентиляційні ґратки вгорі з обох боків.','В одному фронтоні — люк на горище.'],'Газоблок не класти впритул до крокв: лишити 20 мм під піну.'],
+ ['Каркас навісу тераси','2–3 дні + бетон',['Три бетонні опори нижче глибини промерзання, стовпи — на сталевих підп’ятниках.','Прогін 160×220 на стовпи, вирівняти, закріпити тимчасовими розкосами.','15 крокв 50×200 з кроком 600: біля стіни — на опорних башмаках, на прогоні — кутниками.'],'Сніг з основного даху сповзатиме на навіс, тому крокви частіші й вищі, ніж на звичайному навісі.'],
+ ['Мембрана й обрешітка','2–3 дні',['Мембрана рулонами вздовж карниза знизу вгору, нахлест 150 мм, стики — стрічкою.','Контробрешітка 40×50 по кроквах — це вентиляційний зазор.','Обрешітка 25×100: 350 мм на даху, 300 мм на навісі; біля карниза й гребеня — суцільна.'],'Крок 350 — під хвилю 350. Перед набиванням звірте його з вашою металочерепицею.'],
+ ['Карниз і жолоби','1–2 дні',['Лобова дошка, карнизна планка.','Тримачі через 600 мм з ухилом 3 мм на метр до лійки.','Жолоби, лійки, заглушки.'],'Тримачі ставлять до покрівлі. Після неї їх нормально вже не закріпити.'],
+ ['Покрівля, планки, труби','4–5 днів',['Листи на всю довжину схилу, перший вирівняти по карнизу, а не по торцю.','Саморізи з гумкою в низ хвилі, приблизно 8 на м².','Навіс — профнастил ПК-35 цілим листом, поздовжні стики на бутиловій стрічці.','Планка зламу між дахом і навісом, торцеві планки, гребінь з ущільнювачем.','Снігозатримувач, водостічні труби, підшивка звисів софітом.'],'Різати ножицями або нібблером, не болгаркою: вона палить покриття, і край іржавіє.'],
+ ['Утеплення горища','1–2 дні',['Знизу по балках — пароізоляція, стики проклеїти.','Мінвата 200 мм між балками, ще 100 мм упоперек, щоб закрити дерево.','Біля звисів лишити прохід для повітря, зверху — ходові дошки.'],'На цьому етапі покрівлю в моделі сховано, щоб було видно утеплення.']];
+
+/* закупівля: [етап, позиція, од., ціна, є прайс (1) / моя оцінка (0), кількість] */
+function roofBuy(){const c=finCalc(),cos=Math.cos(Math.PI/6),up=(v,k)=>Math.ceil(v*(k||1)-1e-9)/(k||1),LX=RF.xb-RF.xa,CX=RF.cx2-RF.cx1,per=2*(15.6+4.34),eave=LX*2,
+ sl=(LX*2.9/cos+LX*2.55/cos)/LX,cb=29*(2.9+3.15)/cos+15*3.32,ob=c.main/0.35+c.can/0.3+eave,gab=2*0.5*5.1*(yRoof(2.55)-0.3-2.62),wool=14.84*4.34;
+ const soff=0.35*LX+0.6*(LX-CX)+0.4*2*sl,R=[
+ [1,'Бетон С20/25 з доставкою','м³',4000,0,up(per*0.38*0.25*1.05,10)],[1,'Арматура Ø12 А500','кг',40,0,up(per*4*1.12*0.888)],[1,'Дріт Ø6 на хомути','кг',45,0,up(per/0.3*1.15*0.222)],[1,'Дошка 25 мм на опалубку','м³',12000,1,up(per*2*0.3*0.025,10)],[1,'Шпилька М12×300, гайка, шайба','шт.',70,0,28],
+ [2,'Брус 150×150 (6 м)','м³',13000,1,up(6*6*0.0225,100)],[2,'Рубероїд, рулон','шт.',600,0,1],[2,'Антисептик для всього лісу, концентрат','кг',150,0,20],
+ [3,'Дошка 50×200, 27 шт. × 6 м','м³',13000,1,up(27*6*0.01,100)],[3,'Кутник посилений 105×105×90','шт.',40,0,54],
+ [4,'Дошка 50×150, 58 шт. × 4 м (крокви)','м³',13000,1,up(58*4*0.0075,100)],[4,'Дошка 50×150, 14 шт. × 4 м (ригелі)','м³',13000,1,up(14*4*0.0075,100)],[4,'Дошка 25×100 на розкоси','м³',12000,1,0.05],[4,'Кутник посилений 105×105×90','шт.',40,0,108],[4,'Болт М12×160 з шайбами','шт.',45,0,54],[4,'Цвяхи 120 мм і саморізи','кг',90,0,25],
+ [5,'Газоблок 200 мм','м³',4200,0,up(gab*0.2*1.1,10)],[5,'Клей для газоблоку, мішок 25 кг','шт.',200,0,3],[5,'Вентиляційна ґратка і люк','компл.',2500,0,1],
+ [6,'Клеєний брус: прогін 160×220 і 3 стовпи 140×140','м³',37500,1,up(CX*0.16*0.22+3*2.6*0.0196,100)],[6,'Дошка 50×200, 15 шт. × 4 м','м³',13000,1,up(15*4*0.01,100)],[6,'Бетон на опори','м³',4000,0,0.3],[6,'Підп’ятник стовпа','шт.',600,0,3],[6,'Опорний башмак балки 50×200','шт.',130,0,15],[6,'Кутники, анкери, болти','компл.',2500,0,1],
+ [7,'Мембрана супердифузійна, рулон 75 м²','шт.',3200,1,up((c.main+c.can)*1.15/75)],[7,'Стрічка для мембрани','шт.',400,0,3],[7,'Брусок 40×50','м',32,1,up(cb*1.08)],[7,'Дошка 25×100','м³',12000,1,up(ob*1.1*0.0025,100)],[7,'Саморізи й цвяхи','кг',90,0,15],
+ [8,'Дошка лобова 25×150','м³',12000,1,up((eave+4*sl/2)*1.1*0.00375,100)],[8,'Карнизна планка','м',170,1,up(eave*1.1)],[8,'Жолоб сталевий 125 мм, 3 м','шт.',827,1,up(eave/3)+1],[8,'Тримач жолоба','шт.',116,1,up(eave/0.6)+4],[8,'Лійка 125/90','шт.',366,1,6],[8,'Муфта жолоба','шт.',209,1,8],[8,'Заглушка жолоба','шт.',90,0,8],
+ [9,'Металочерепиця 0,5 мм, матова','м²',400,1,up(c.main*1.12)],[9,'Профнастил ПК-35 0,5 мм на навіс','м²',400,0,up(c.can*1.15)],[9,'Гребенева планка','м',245,1,up(LX*1.1)],[9,'Торцева планка','м',170,1,up((2*sl+6.7)*1.1)],[9,'Планка зламу між дахом і навісом','м',200,0,up(CX*1.1)],[9,'Саморізи покрівельні з EPDM','шт.',2.5,0,up((c.main+c.can)*9/100)*100],[9,'Бутилова стрічка й ущільнювач гребеня','компл.',2500,0,1],[9,'Снігозатримувач трубчастий','м',350,0,15],
+ [9,'Труба водостічна 90 мм, 3 м','шт.',645,1,6],[9,'Коліно 90 мм','шт.',250,0,12],[9,'Хомут труби','шт.',110,0,12],[9,'Софіт на звиси','м²',450,0,up(soff*1.15)],[9,'Прохід вентстояка крізь покрівлю','шт.',1200,0,1],
+ [10,'Мінвата 100 мм, рулон 10,92 м²','шт.',1454,1,up(wool*3*1.03/10.92)],[10,'Пароізоляція, рулон 75 м²','шт.',1500,0,1],[10,'Стрічка, скоби, ходові дошки','компл.',2500,0,1],
+ [0,'Доставка лісу й покрівлі','компл.',9000,0,1],[0,'Оренда риштувань на місяць','компл.',9000,0,1],[0,'Страхувальна прив’язь з мотузкою, 2 шт.','компл.',5000,0,1],[0,'Нібблер-насадка, ножиці, диски, біти','компл.',3000,0,1]];
+ if(VR.v>1)R.push([9,'Фартух і обхід цегляного димоходу','компл.',3000,0,1]);
+ return R.map(r=>{const k=r[0]+'|'+r[1],own=RBS.pr[k],p=own>0?own:r[3];return {s:r[0],n:r[1],u:r[2],p,src:own>0?2:r[4],q:r[5],k,sum:p*r[5]};});}
+const roofSum=f=>roofBuy().filter(f||(()=>true)).reduce((s,r)=>s+r.sum,0);
+function rbVis(){const s=RBS.s;RBS.det.forEach(d=>d.o.visible=s>0&&(!d.on||d.on===VR.v)&&!(d.off&&d.off.includes(VR.v))&&((s>=d.a&&s<=d.b)||(s===10&&d.ins)));
+ RBS.org.forEach(q=>q.o.visible=s===0||(s===10?q.t<=6:Math.floor(q.t)<=s));TER.visible=s===0||s>=9;}
+function rbStop(){if(RBS.play){clearTimeout(RBS.play);RBS.play=null;}if(RBS.rev){clearInterval(RBS.rev);RBS.rev=null;}}
+function rbSet(s,anim){if(RBS.rev){clearInterval(RBS.rev);RBS.rev=null;}RBS.s=s;rbVis();
+ if(s&&anim){const L=RBS.det.filter(d=>d.a===s&&d.o.visible).map(d=>d.o).concat(RBS.org.filter(q=>Math.floor(q.t)===s&&q.o.visible).map(q=>q.o));
+  if(s!==7)L.sort((a,b)=>a.position.x-b.position.x);L.forEach(o=>o.visible=false);let i=0;const n=Math.max(1,Math.ceil(L.length/22));
+  RBS.rev=setInterval(()=>{for(let k=0;k<n&&i<L.length;k++)L[i++].visible=true;if(i>=L.length){clearInterval(RBS.rev);RBS.rev=null;shadowDirty=true;}req();},70);}
+ shadowDirty=true;req();}
+function rbGo(s,fly){s=Math.max(1,Math.min(10,s));if(WK.on)return;RBS.busy=true;if(CUR!==0)setStage(0,false);setRoof(true);RBS.busy=false;rbSet(s,true);
+ if(fly)setView({tg:[7.8,2.0,s===6?5.5:3.4],th:s===6?-0.4:-0.5,ph:s===10?0.75:1.0,rd:innerHeight>innerWidth?32:20,keepRoof:1});drawHead();drawCard();}
+function rbPlay(){if(RBS.play){rbStop();rbVis();drawCard();return;}let s=1;const st=()=>{RBS.play=setTimeout(()=>{if(++s>10){RBS.play=null;drawCard();return;}st();rbGo(s,s===6||s===7||s===10);},4200);};st();if(innerWidth<700){PN.classList.add('min');document.getElementById('bMin').textContent='▾';}rbGo(1,true);}
+{const r0=setRoof;setRoof=function(on,fly){if(!RBS.busy&&RBS.s){rbStop();rbSet(0);if(tab==='roof')setTimeout(()=>{drawHead();drawCard();},0);}return r0(on,fly);};
+ bRoof.onclick=()=>setRoof(!!RBS.s||!ROOF.visible,true);
+ const w0=walkSet;walkSet=function(on){if(on&&RBS.s){rbStop();rbSet(0);}return w0(on);};document.getElementById('bWalk').onclick=()=>walkSet(true);
+ const s0=setStage;setStage=function(n,fly){if(!RBS.busy&&RBS.s){setRoof(false);if(tab==='roof')tab='work';}return s0(n,fly);};
+ const v0=setVariant;setVariant=function(v,fly){v0(v,RBS.s?false:fly);if(RBS.s){rbStop();rbVis();req();}};
+ const h0=drawHead;drawHead=function(){h0();if(tab!=='roof')return;const s=RBS.s;document.getElementById('stT').textContent=s?'Дах, етап '+s+' з 10 · '+RST[s-1][0]:'Дах своїми руками';
+  document.getElementById('stS').textContent=s?'Вдвох: '+RST[s-1][1]:'10 етапів, матеріали й вартість';};}
+const gr0=v=>f0(v)+' грн';
+function rbTable(L,tot){return '<table class="bom"><tr><th>Купити</th><th>к-сть</th><th>ціна, грн</th><th>сума</th></tr>'+L.map(r=>'<tr><td>'+(r.src===0?'<span class="mu">≈</span> ':'')+r.n+'</td><td class="n">'+String(r.q).replace('.',',')+' '+r.u+'</td><td class="n"><input class="pr rp" type="number" min="0" step="0.01" data-rp="'+r.k+'" value="'+r.p+'"></td><td class="n" data-rs="'+r.k+'">'+f0(r.sum)+'</td></tr>').join('')+'<tr><td colspan="3"><b>'+tot+'</b></td><td class="n"><b id="rbT">'+f0(L.reduce((s,r)=>s+r.sum,0))+'</b></td></tr></table>';}
+const RNOTE='<p class="mu">Знак ≈ — моя оцінка без знайденого прайса. Решта — ціни українських магазинів, грудень 2026. Виправте на свої, і сума перерахується.</p>';
+function roofHTML(){const s=RBS.s,all=roofBuy();let h='<div class="seg"><button data-rm="st" class="'+(RBS.mode==='st'?'on':'')+'">Етапи</button><button data-rm="sum" class="'+(RBS.mode==='sum'?'on':'')+'">Уся вартість</button></div>';
+ if(RBS.mode==='st'){h+='<div class="seg rbn">'+RST.map((r,i)=>'<button data-rg="'+(i+1)+'" title="'+r[0]+'" class="'+(s===i+1?'on':'')+'">'+(i+1)+'</button>').join('')+'</div><div class="seg"><button data-rplay>'+(RBS.play?'⏸ Зупинити':'▶ Побудувати дах')+'</button>'+(s?'<button data-rx>Готовий дах</button>':'')+'</div>';
+  if(!s)return h+'<ol>'+RST.map(r=>'<li><b>'+r[0]+'</b> <span class="mu">'+r[1]+'</span></li>').join('')+'</ol><p>Матеріали на весь дах: <b>≈ '+gr0(Math.round(roofSum()/1000)*1000)+'</b></p>';
+  const r=RST[s-1],L=all.filter(q=>q.s===s),W=r[2].concat(VR.v>1&&(s===3||s===4)?['Біля димоходу '+(s===3?'балку':'крокву')+' перерізати й обв’язати поперечками: дерево не ближче ніж 150 мм до цегли.']:[]);return h+'<ol>'+W.map(x=>'<li>'+x+'</li>').join('')+'</ol><p><b>Важливо.</b> '+r[3]+'</p>'+rbTable(L,'Цей етап')+'<p>Від початку до цього етапу: <b id="rbC">'+gr0(roofSum(q=>q.s>0&&q.s<=s))+'</b></p>'+RNOTE;}
+ const c=finCalc(),A=c.main+c.can,T=roofSum(),wk=[A*950,A*1200];
+ return h+'<table class="bom"><tr><th>Етап</th><th>Матеріали, грн</th></tr>'+RST.map((r,i)=>'<tr><td>'+(i+1)+'. '+r[0]+'</td><td class="n">'+f0(roofSum(q=>q.s===i+1))+'</td></tr>').join('')+'<tr><td>Доставка, риштування, страхування, інструмент</td><td class="n">'+f0(roofSum(q=>q.s===0))+'</td></tr><tr><td><b>Разом</b></td><td class="n"><b>'+f0(T)+'</b></td></tr><tr><td>Запас на непередбачене 10 %</td><td class="n">'+f0(T*0.1)+'</td></tr><tr><td><b>Готуйте</b></td><td class="n"><b>'+f0(T*1.1)+'</b></td></tr></table>'+
+  '<p>Бригада взяла б за роботу приблизно <b>'+f0(Math.round(wk[0]/1000)*1000)+'–'+gr0(Math.round(wk[1]/1000)*1000)+'</b> (950–1200 грн/м² за крокви, обрешітку й покриття). Це те, що ви заощаджуєте.</p><div class="lr"><b>Доставка й інструмент</b></div>'+rbTable(all.filter(q=>q.s===0),'Разом')+'<div class="seg"><button data-rcsv>Список закупівлі (CSV)</button><button data-rres>Повернути ціни</button></div>'+RNOTE+
+  '<p class="mu">Не входять: стеля з гіпсокартону, настил тераси, сам димохід. Перерізи — попередній розрахунок для Київської області; перед закупівлею лісу покажіть їх конструктору.</p>';}
+function roofCSV(){const q=t=>'"'+String(t).replace(/"/g,'""')+'"',n=v=>String(Math.round(v*100)/100).replace('.',',');return '\ufeff'+[['Етап','Позиція','Кількість','Од.','Ціна, грн','Сума, грн','Джерело ціни'].map(q).join(';')].concat(roofBuy().map(r=>[q(r.s?r.s+'. '+RST[r.s-1][0]:'Загальне'),q(r.n),n(r.q),q(r.u),n(r.p),n(r.sum),q(['оцінка','магазин','моя ціна'][r.src])].join(';')),[['Разом','','','','',n(roofSum()),''].join(';')]).join('\r\n');}
+{const b0=bindExtra;bindExtra=function(C){b0(C);if(tab!=='roof')return;const q=s=>C.querySelectorAll(s);
+ q('[data-rm]').forEach(b=>b.onclick=()=>{RBS.mode=b.dataset.rm;drawCard();C.scrollTop=0;});q('[data-rg]').forEach(b=>b.onclick=()=>{rbStop();rbGo(+b.dataset.rg,true);C.scrollTop=0;});
+ q('[data-rplay]').forEach(b=>b.onclick=rbPlay);q('[data-rx]').forEach(b=>b.onclick=()=>setRoof(true,true));
+ q('[data-rp]').forEach(e=>{e.oninput=()=>{const v=parseFloat(e.value);if(v>0)RBS.pr[e.dataset.rp]=v;else delete RBS.pr[e.dataset.rp];LS.set('budynok-roof-prices',RBS.pr);const L=roofBuy(),r=L.find(x=>x.k===e.dataset.rp);q('[data-rs]').forEach(t=>{if(t.dataset.rs===r.k)t.textContent=f0(r.sum);});C.querySelector('#rbT').textContent=f0(roofSum(x=>x.s===r.s));const c=C.querySelector('#rbC');if(c)c.textContent=gr0(roofSum(x=>x.s>0&&x.s<=RBS.s));};if(RBS.mode==='sum')e.onchange=()=>drawCard();});
+ q('[data-rres]').forEach(b=>b.onclick=()=>{RBS.pr={};LS.set('budynok-roof-prices',{});drawCard();});
+ q('[data-rcsv]').forEach(b=>b.onclick=()=>{const u=URL.createObjectURL(new Blob([roofCSV()],{type:'text/csv;charset=utf-8'}));saveFile('dakh-zakupivlia.csv',u);setTimeout(()=>URL.revokeObjectURL(u),4000);});};}
+rbVis();
+
+window.__dbg={RBS:RBS,rbGo:rbGo,roofBuy:roofBuy,roofSum:roofSum,roofCSV:roofCSV,RACKS:RACKS,TBOX:TBOX,finCalc:finCalc,budRows:budRows,budCSV:budCSV,viewLink:viewLink,seasonE:seasonE,rulTap:rulTap,RUL:RUL,photo:photo,DT:DT,VR:VR,setVariant:setVariant,ROOF:ROOF,TER:TER,setRoof:setRoof,setStage:setStage,setScene:setScene,walkSet:walkSet,drill:drill,drillReset:drillReset,setTime:setTime,setFlow:setFlow,heatCalc:heatCalc,toggleRoom:toggleRoom,WK:WK,DOORS:DOORS,identify:identify,blocked:blocked,setDoor:setDoor,SG:SG,FU:FU,WL:WL,LAY:LAY,STAGES:STAGES,BOM:BOM,BL:BL,setView:setView,req:req,DIMS:DIMS,R:R,get cam(){return cam;}};
 })();
 </script></body></html>
