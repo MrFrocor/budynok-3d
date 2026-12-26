@@ -1163,7 +1163,8 @@ const LINES={feed:['#26282b','Ввід з вулиці','від виводу н�
 const S={v:4,look:'door',stage:9,d:(W-DW)/2,floor:'full',back:'shelf',seat:'own',paint:0,tile:0,size:0,xray:false,view:'out',dim:'room',on:true};
 const $=s=>document.querySelector(s),uk=(n,k=1)=>n.toFixed(k).replace('.',','),cm=n=>String(Math.round(n*100));
 const F=()=>{const a=LAY();return a.xps+a.screed+a.glue+a.tile};                          // рівень готової підлоги
-let len={},tilesN=0;
+let len={};
+const tilesCount=()=>Math.ceil((fl()+DW*T)/(SIZE[S.size][1]*SIZE[S.size][2])*1.1);
 // розміри кімнати на будь-якому етапі
 const DIM=n=>{const p=n>=4?P:0,bot=n>=7?F():n>=5?F()-LAY().tile-LAY().glue:0;return{w:W-2*p,l:L-2*p,h:H-p-bot,dw:DW-2*p,dh:DH-p-bot,bot,top:H-p,p}};
 const lensY=()=>Math.min(H-P-.11,F()+BRD.y+BRD.h-.025+PRJ.off*PRJ.h),throwD=PRJ.w*PRJ.ratio,lensZ=L-P-.02-throwD;
@@ -1186,7 +1187,7 @@ ${nums([['50 см','від старої підлоги, від готової б
 <div class="warn"><b>Спершу перемичка, потім проріз.</b> Якщо плита стелі спирається на цю стіну, без підпірок різати не можна: стеля може впасти. Хай будівельник або конструктор огляне стіну до початку.</div>
 <p>Після підняття підлоги вікно почнеться дуже низько. Для дітей потрібні ручки з замком і обмежувач відкривання.</p>`,
 3:()=>`<h2>Проводка</h2>${sizes()}<p>Точки стоять під майбутні меблі. За дошкою і над вікном кабелів немає, тож там можна свердлити.</p>
-<ul class="rows">${Object.entries(LINES).map(([k,[c,n,t]])=>`<li><i style="background:${c}"></i><div><b>${n}</b><small>${t}</small></div><b>${k==='feed'?'':'≈ '+Math.ceil(len[k]*1.15)+' м'}</b></li>`).join('')}</ul>
+<ul class="rows">${Object.entries(LINES).map(([k,[c,n,t]])=>`<li><i style="background:${c}"></i><div><b>${n}</b><small>${t}</small></div><b>${k==='feed'||!len[k]?'':'≈ '+Math.ceil(len[k]*1.15)+' м'}</b></li>`).join('')}</ul>
 <p>Метраж із запасом 15 %. Розеткові лінії йдуть через ПЗВ 30 мА.</p>
 ${nums([['2 подвійні','біля столу учнів і в задній зоні, 25 см від підлоги, зі шторками'],['2 + HDMI','над столом вчительки, 90 см'],['1','розетка на стелі для проєктора'],['95 / 120 см','вимикач на 3 клавіші / терморегулятор'],['Під стелею','камера в лівому куті біля дошки'],['Ø 13 см','отвір витяжки, бурити до штукатурки']])}
 <p>Кабель камери йде по стелі до столу вчительки, туди ж став роутер. Від силових кабелів тримай його за 5 см і далі.</p>
@@ -1203,7 +1204,7 @@ ${nums([[uk(a)+' м²','мат 150 Вт/м²'],[w+' Вт','потужність,
 <p>Стіл і стільці на ніжках стояти на маті можуть. Шафи й диван туди не пересувай.</p>
 <div class="warn"><b>Самого підігріву взимку не вистачить.</b> Без утеплення стін і стелі кімната втрачає, за грубою оцінкою, 1,5–2 кВт. Тому в проводці є лінія під кондиціонер з обігрівом.</div>`},
 7:()=>`<h2>Плитка</h2>${sizes()}<p>Розкладка вирівняна по центру, щоб підрізка під протилежними стінами була однакова. Для дітей бери матову, не слизьку.</p>
-${nums([[tilesN+' шт.','плиток з запасом 10 %'],[uk(fl()+DW*T)+' м²','підлога разом із порогом'],['≈ '+Math.ceil(fl()*7/25)+' мішки','по 25 кг еластичного клею С2'],['14–28 днів','не вмикати підігрів, точніше в інструкції клею']])}`,
+${nums([[tilesCount()+' шт.','плиток з запасом 10 %'],[uk(fl()+DW*T)+' м²','підлога разом із порогом'],['≈ '+Math.ceil(fl()*7/25)+' мішки','по 25 кг еластичного клею С2'],['14–28 днів','не вмикати підігрів, точніше в інструкції клею']])}`,
 8:()=>`<h2>Фарба і світло</h2>${sizes()}<p>Після фарби ставимо світильники, розетки й вимикачі. Стеля біла, стіни краще світлі: так проєктор і лампи працюють яскравіше.</p>
 <h3>Світло під розстановку</h3><ul class="rows">${li('Лінійний світильник 120 см','над столом учнів, 3600 лм','1 шт.')}${li('Лінійний світильник 150 см','над проходом і входом, 4000 лм','1 шт.')}${li('Круглий накладний Ø20','над стелажем або диваном, 1000 лм','1 шт.')}${li('Світильник над дошкою 120 см','окрема клавіша, вимикається для проєктора','1 шт.')}</ul>
 <p>Бери 4000 К, CRI від 80, без мерехтіння, з матовим розсіювачем. За грубим розрахунком на столі вийде близько 400 лк. Решітку витяжки фарбуй у колір стіни. Фарби на 2 шари: ≈ ${Math.ceil((plA()+W*L)*2/10)} л.</p>`,
@@ -1239,7 +1240,11 @@ const panel=()=>{$('#quick').innerHTML=QUICK[S.stage]?QUICK[S.stage]():'';$('#st
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));$('#xray').setAttribute('aria-pressed',S.xray)};
 const centerStep=()=>{const n=$('#steps'),b=$('#s-'+S.stage);n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2};
 
-if(!window.THREE||!THREE.OrbitControls){$('#wait').textContent='3D не завантажилось. Перевір інтернет і онови сторінку.';panel()}else{
+const gl3d=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+if(!window.THREE||!THREE.OrbitControls||!gl3d){$('#wait').textContent=gl3d?'3D не завантажилось. Перевір інтернет і онови сторінку.':'Цей браузер не показує 3D. Відкрий посилання в Chrome або Safari. Опис етапів і розміри працюють нижче.';
+ document.querySelectorAll('.tools').forEach(e=>e.remove());const show=()=>{panel();centerStep()};show();
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;if(q.s){S.stage=+q.s;scrollTo({top:0});$('.panel').scrollTop=0}else if(q.f)S.floor=q.f;else if(q.b)S.back=q.b;else if(q.k)S[q.k]=+q.i;else return;show()})
+}else{
 // ---------- Сцена ----------
 const cv=$('#c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.localClippingEnabled=true;
@@ -1391,7 +1396,7 @@ function build(){
   const start=(a,b,t)=>{const m=(a+b)/2,h=(b-a)/2,e=o=>{const r=(h-o)%t;return r<.002?t:r},o=e(0)>=e(t/2)?0:t/2;let s=m-o;while(s>a)s-=t;return s};
   const q=[],put=(x0,x1,z0,z1,X0,X1,Z0,Z1)=>{const A=Math.max(x0,X0),B=Math.min(x1,X1),C=Math.max(z0,Z0),D=Math.min(z1,Z1);if(B-A>.006&&D-C>.006)q.push([A+J/2,B-J/2,C+J/2,D-J/2])};
   const sx=start(a0,a1,tw),sz=start(b0,b1,tl);let c=0;for(let X=sx;X<a1;X+=tw,c++)for(let zz=sz-(S.size?(c%3)*tl/3:0);zz<b1;zz+=tl)put(X,X+tw,zz,zz+tl,a0,a1,b0,b1);
-  tilesN=Math.ceil((fl()+DW*T)/(tw*tl)*1.1);
+  
   for(let X=sx;X<a1;X+=tw)for(let zz=sz-3*tl;zz<b0;zz+=tl)put(X,X+tw,zz,zz+tl,nx0,nx1,-T+.05,b0);
   const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),tm,q.length),M=new THREE.Matrix4(),C1=new THREE.Color();seed=11;
   q.forEach(([A,B,c1,D],i)=>{M.makeScale(B-A,Q.tile,D-c1).setPosition((A+B)/2,yT-Q.tile/2,(c1+D)/2);im.setMatrixAt(i,M);const v=(S.tile===3?.8:.93)+rnd()*(S.tile===3?.36:.12);im.setColorAt(i,C1.copy(c0).multiplyScalar(v))});im.receiveShadow=true;root.add(tag(im,7))}
