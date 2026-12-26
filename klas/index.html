@@ -1242,7 +1242,7 @@ const centerStep=()=>{const n=$('#steps'),b=$('#s-'+S.stage);n.scrollLeft=b.offs
 
 const gl3d=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
 if(!window.THREE||!THREE.OrbitControls||!gl3d){$('#wait').textContent=gl3d?'3D не завантажилось. Перевір інтернет і онови сторінку.':'Цей браузер не показує 3D. Відкрий посилання в Chrome або Safari. Опис етапів і розміри працюють нижче.';
- document.querySelectorAll('.tools').forEach(e=>e.remove());const show=()=>{panel();centerStep()};show();
+ $('.tools').style.display='none';const show=()=>{panel();centerStep()};show();
  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;if(q.s){S.stage=+q.s;scrollTo({top:0});$('.panel').scrollTop=0}else if(q.f)S.floor=q.f;else if(q.b)S.back=q.b;else if(q.k)S[q.k]=+q.i;else return;show()})
 }else{
 // ---------- Сцена ----------
